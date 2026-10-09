@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>FocusBottle, and a Funnel Built to Say No · FocusBottle Journal</title>
+<link rel="icon" href="../assets/ICON5.png" type="image/png">
+<link rel="apple-touch-icon" href="../assets/ICON5.png">
+<meta name="description" content="At minute nineteen of a *FocusBottle* session I reached for my phone. The light in the bottle dimmed before my hand got there. Which is funny, because I had spent the whole week building a system whose only real purpose was to throw things away.">
+<link rel="canonical" href="https://focusbottle.readbuddyapp.com/blog/posts/focusbottle-and-the-funnel-that-says-no.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "FocusBottle, and a Funnel Built to Say No", "datePublished": "2026-09-26", "dateModified": "2026-09-26", "author": {"@type": "Person", "name": "FocusBottle Team"}, "publisher": {"@type": "Organization", "name": "FocusBottle", "logo": {"@type": "ImageObject", "url": "https://focusbottle.readbuddyapp.com/blog/assets/ICON5.png"}}, "description": "At minute nineteen of a *FocusBottle* session I reached for my phone. The light in the bottle dimmed before my hand got there. Which is funny, because I had spent the whole week building a system whose only real purpose was to throw things away.", "keywords": "Product Thinking, Indie Dev, Craft", "articleSection": "Journal", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://focusbottle.readbuddyapp.com/blog/posts/focusbottle-and-the-funnel-that-says-no.html"}}</script>
+<style>
+  :root{
+    --bg:#FAFBFF;--ink:#1F2430;--muted:#7A8294;--gold:#F5D486;--card:#FFFFFF;--line:#ECEFF6;
+    --aurora:linear-gradient(100deg,#7FE7C4 0%,#8DB4FF 42%,#C9A7FF 72%,#FFB4D2 100%);
+    --shadow:0 10px 30px rgba(120,140,200,.10);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif;
+    background:var(--bg);color:var(--ink);line-height:1.85;-webkit-font-smoothing:antialiased;
+  }
+  body::before{
+    content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+    background:radial-gradient(480px 480px at 88% -6%,rgba(201,167,255,.16),transparent 60%),
+               radial-gradient(420px 420px at 6% 8%,rgba(127,231,196,.14),transparent 60%);
+  }
+  .wrap{max-width:760px;margin:0 auto;padding:0 22px;}
+  header.site{padding:40px 0 18px;text-align:center;}
+  .topbtns{display:flex;gap:12px;justify-content:center;margin-bottom:22px;}
+  .btn{display:inline-flex;align-items:center;font-size:14px;font-weight:600;text-decoration:none;padding:10px 20px;border-radius:999px;transition:.2s;}
+  .btn.home{color:var(--ink);background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);}
+  .btn.home:hover{transform:translateY(-2px);color:#5b7cff;}
+  .btn.dl{color:#fff;background:var(--aurora);box-shadow:0 8px 22px rgba(141,180,255,.35);}
+  .btn.dl:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(141,180,255,.5);}
+  .breadcrumb{font-size:13px;color:var(--muted);margin:0 0 10px;text-align:center;}
+  .breadcrumb a{color:#5b7cff;text-decoration:none;}
+  .breadcrumb .sep{margin:0 8px;color:#c4ccda;}
+  .breadcrumb .cur{color:var(--ink);}
+  .brand{font-size:14px;color:var(--muted);letter-spacing:.5px;}
+  .brand a{color:#5b7cff;text-decoration:none;}
+  h1.title{font-size:34px;font-weight:800;margin:14px 0 6px;line-height:1.35;}
+  .meta{font-size:13.5px;color:var(--muted);margin-bottom:26px;}
+  .cover{
+    height:220px;border-radius:18px;margin:8px 0 30px;position:relative;overflow:hidden;
+    background:linear-gradient(135deg,#EAF6FF 0%,#F3ECFF 50%,#FFEFF6 100%);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .cover .bokeh{position:absolute;border-radius:50%;filter:blur(2px);opacity:.6;}
+  .cover .b1{width:64px;height:64px;left:60px;top:40px;background:#FFE6A8;box-shadow:0 0 30px #FFE6A8;}
+  .cover .b2{width:40px;height:40px;right:90px;top:34px;background:#BFE9FF;box-shadow:0 0 28px #BFE9FF;}
+  .cover .b3{width:30px;height:30px;right:150px;bottom:44px;background:#E7C9FF;box-shadow:0 0 26px #E7C9FF;}
+  .cover .b4{width:20px;height:20px;left:130px;bottom:40px;background:#C8FFE6;box-shadow:0 0 22px #C8FFE6;}
+  article{font-size:16.5px;color:#333a47;}
+  article p{margin:16px 0;}
+  article h2{
+    font-size:21px;margin:34px 0 6px;padding-left:13px;position:relative;
+  }
+  article h2::before{
+    content:"";position:absolute;left:0;top:6px;bottom:6px;width:5px;border-radius:4px;background:var(--aurora);
+  }
+  .lead{font-size:17px;color:#3a4250;}
+  .tags{display:flex;flex-wrap:wrap;gap:8px;margin:30px 0 10px;}
+  .pill{font-size:12.5px;padding:5px 12px;border-radius:999px;background:linear-gradient(180deg,#FFF8E8,#FFF);color:#9a7a2e;border:1px solid #F3E2B6;}
+  .pill.alt{background:linear-gradient(180deg,#EFF6FF,#FFF);color:#4f6db0;border-color:#D6E4FF;}
+  .related{margin:34px 0 8px;padding:20px;border-radius:16px;border:1px solid var(--line);background:linear-gradient(180deg,#fff,#F7F9FF);box-shadow:var(--shadow);}
+  .related .rel-title{font-size:15px;font-weight:700;margin-bottom:10px;}
+  .related ul{list-style:none;padding:0;}
+  .related li{margin:8px 0;}
+  .related a{color:#5b7cff;text-decoration:none;}
+  .related a:hover{text-decoration:underline;}
+  .related .rel-empty{color:var(--muted);font-size:14px;}
+  .cta{
+    margin:38px 0 10px;padding:24px;border-radius:18px;border:1px solid var(--line);
+    background:linear-gradient(180deg,#FFFFFF,#F7F9FF);box-shadow:var(--shadow);text-align:center;
+  }
+  .cta .quote{font-size:18px;font-weight:700;background:var(--aurora);-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .cta .hint{font-size:14px;color:var(--muted);margin-top:8px;}
+  footer.site{text-align:center;color:var(--muted);font-size:13px;padding:30px 0 56px;}
+  footer.site a{color:#5b7cff;text-decoration:none;}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="site">
+      <div class="topbtns">
+        <a class="btn home" href="https://focusbottle.readbuddyapp.com/" target="_blank" rel="noopener">Home</a>
+        <a class="btn dl" href="https://play.google.com/store/apps/details?id=com.focusbottle.focus_bottle" target="_blank" rel="noopener">Download App</a>
+      </div>
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="https://focusbottle.readbuddyapp.com/blog/">FocusBottle Journal</a><span class="sep">/</span><a href="https://focusbottle.readbuddyapp.com/blog/?cat=Journal">Journal</a><span class="sep">/</span><span class="cur">FocusBottle, and a Funnel Built to Say No</span></nav>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "FocusBottle Journal", "item": "https://focusbottle.readbuddyapp.com/blog/"}, {"@type": "ListItem", "position": 2, "name": "Journal", "item": "https://focusbottle.readbuddyapp.com/blog/?cat=Journal"}, {"@type": "ListItem", "position": 3, "name": "FocusBottle, and a Funnel Built to Say No"}]}</script>
+      <h1 class="title">FocusBottle, and a Funnel Built to Say No</h1>
+      <div class="meta">2026-09-26 · 4 min read</div>
+    </header>
+
+    <div class="cover">
+      <span class="bokeh b1"></span><span class="bokeh b2"></span>
+      <span class="bokeh b3"></span><span class="bokeh b4"></span>
+    </div>
+
+    <article>
+      <p class="lead">At minute nineteen of a *FocusBottle* session I reached for my phone. The light in the bottle dimmed before my hand got there. Which is funny, because I had spent the whole week building a system whose only real purpose was to throw things away.</p>
+<h2>A dashboard full of noise</h2><p>Last week I built a screening pipeline. It watches six sources of market noise at once — trending themes, limit-up leaders, volume spikes, foreign flows, the broker seat lists, the news mood — all free, all refreshing every few minutes, all of them insisting that something is happening right now.</p><p>I built it as a solution. The first time I opened the finished board I understood it was a problem, and a familiar one: more signals than a person can read, arranged neatly so the whole thing looks like progress.</p>
+<h2>Every stage exists to say no</h2><p>The design that fixed it has three stages, and only the first one is generous. Discovery is broad on purpose, because being stingy at the entrance is how you miss the thing you did not think to search for. Everything after that is narrowing.</p><p>The second stage turns a name into something usable — a theme becomes the actual list of tickers inside it, fetched fresh each time instead of kept in a hand-maintained table that would rot within a month. The third stage is where the system earns its keep: a handful of numeric conditions applied without sentiment, most of the pool gone by the end and nobody thanked for it.</p><p>I had to write that down before I believed it. A stage that does not remove most of what enters it is not doing work, it is decoration. And caching the events for ten minutes rather than streaming them was the same lesson in miniature — nothing here changes on the scale of seconds, so the appetite for real-time was a feeling I wanted, not a requirement the problem ever had.</p>
+<h2>The part I cannot automate</h2><p>So I have a machine on my desk whose entire job is discarding things, and I still could not stay with one task. At minute nineteen of a <em>FocusBottle</em> session I reached for my phone — a reflex, not a decision — and the light in the bottle dimmed before my hand got there. Twenty-five minutes and go, no account to create, nothing to set up; the only warning it gives is the one that lands exactly when you need it.</p><p>It was doing to my attention what the pipeline does to the market: keeping the inputs few and the exit narrow. Mine is easier to configure and considerably harder to obey.</p>
+<h2>Few inputs, chosen on purpose</h2><p>Both systems ended up the same shape. A small number of inputs, each picked deliberately rather than inherited from whatever shouted loudest. A hard filter that throws most of it away and does not apologise for the pile it leaves behind. And a refusal to be real-time about things that were never urgent in the first place.</p><p>The dashboard took a week to get right. The twenty-five minutes took a week to stop arguing with. Same lesson, different desk.</p>
+    </article>
+
+    <div class="tags">
+<span class="pill">Journal</span><span class="pill alt">Indie Dev</span><span class="pill alt">Craft</span>
+    </div>
+
+    <div class="cta">
+      <div class="quote">"A funnel that does not throw most of its input away is not a funnel. It is a pile."</div>
+      <div class="hint">Start a 25-minute FocusBottle session — no signup, no settings →</div>
+    </div>
+
+    <div class="related"><p class="rel-title">Related</p><p class="rel-empty">More 'Journal' posts coming soon →</p></div>
+
+    <footer class="site"><a href="../index.html">← Back to blog home</a> · FocusBottle Journal</footer>
+  </div>
+</body>
+</html>

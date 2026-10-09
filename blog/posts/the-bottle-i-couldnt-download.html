@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>The Bottle I Couldn&#x27;t Download · FocusBottle Journal</title>
+<link rel="icon" href="../assets/ICON5.png" type="image/png">
+<link rel="apple-touch-icon" href="../assets/ICON5.png">
+<meta name="description" content="The library gave me three buttons for free. The bottle I had to earn by hand.">
+<link rel="canonical" href="https://focusbottle.readbuddyapp.com/blog/posts/the-bottle-i-couldnt-download.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "The Bottle I Couldn't Download", "datePublished": "2026-10-02", "dateModified": "2026-10-02", "author": {"@type": "Person", "name": "FocusBottle Team"}, "publisher": {"@type": "Organization", "name": "FocusBottle", "logo": {"@type": "ImageObject", "url": "https://focusbottle.readbuddyapp.com/blog/assets/ICON5.png"}}, "description": "The library gave me three buttons for free. The bottle I had to earn by hand.", "keywords": "frontend, react, design-systems, ai-coding, focus", "articleSection": "Design", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://focusbottle.readbuddyapp.com/blog/posts/the-bottle-i-couldnt-download.html"}}</script>
+<style>
+  :root{
+    --bg:#FAFBFF;--ink:#1F2430;--muted:#7A8294;--gold:#F5D486;--card:#FFFFFF;--line:#ECEFF6;
+    --aurora:linear-gradient(100deg,#7FE7C4 0%,#8DB4FF 42%,#C9A7FF 72%,#FFB4D2 100%);
+    --shadow:0 10px 30px rgba(120,140,200,.10);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif;
+    background:var(--bg);color:var(--ink);line-height:1.85;-webkit-font-smoothing:antialiased;
+  }
+  body::before{
+    content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+    background:radial-gradient(480px 480px at 88% -6%,rgba(201,167,255,.16),transparent 60%),
+               radial-gradient(420px 420px at 6% 8%,rgba(127,231,196,.14),transparent 60%);
+  }
+  .wrap{max-width:760px;margin:0 auto;padding:0 22px;}
+  header.site{padding:40px 0 18px;text-align:center;}
+  .topbtns{display:flex;gap:12px;justify-content:center;margin-bottom:22px;}
+  .btn{display:inline-flex;align-items:center;font-size:14px;font-weight:600;text-decoration:none;padding:10px 20px;border-radius:999px;transition:.2s;}
+  .btn.home{color:var(--ink);background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);}
+  .btn.home:hover{transform:translateY(-2px);color:#5b7cff;}
+  .btn.dl{color:#fff;background:var(--aurora);box-shadow:0 8px 22px rgba(141,180,255,.35);}
+  .btn.dl:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(141,180,255,.5);}
+  .breadcrumb{font-size:13px;color:var(--muted);margin:0 0 10px;text-align:center;}
+  .breadcrumb a{color:#5b7cff;text-decoration:none;}
+  .breadcrumb .sep{margin:0 8px;color:#c4ccda;}
+  .breadcrumb .cur{color:var(--ink);}
+  .brand{font-size:14px;color:var(--muted);letter-spacing:.5px;}
+  .brand a{color:#5b7cff;text-decoration:none;}
+  h1.title{font-size:34px;font-weight:800;margin:14px 0 6px;line-height:1.35;}
+  .meta{font-size:13.5px;color:var(--muted);margin-bottom:26px;}
+  .cover{
+    height:220px;border-radius:18px;margin:8px 0 30px;position:relative;overflow:hidden;
+    background:linear-gradient(135deg,#EAF6FF 0%,#F3ECFF 50%,#FFEFF6 100%);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .cover .bokeh{position:absolute;border-radius:50%;filter:blur(2px);opacity:.6;}
+  .cover .b1{width:64px;height:64px;left:60px;top:40px;background:#FFE6A8;box-shadow:0 0 30px #FFE6A8;}
+  .cover .b2{width:40px;height:40px;right:90px;top:34px;background:#BFE9FF;box-shadow:0 0 28px #BFE9FF;}
+  .cover .b3{width:30px;height:30px;right:150px;bottom:44px;background:#E7C9FF;box-shadow:0 0 26px #E7C9FF;}
+  .cover .b4{width:20px;height:20px;left:130px;bottom:40px;background:#C8FFE6;box-shadow:0 0 22px #C8FFE6;}
+  article{font-size:16.5px;color:#333a47;}
+  article p{margin:16px 0;}
+  article h2{
+    font-size:21px;margin:34px 0 6px;padding-left:13px;position:relative;
+  }
+  article h2::before{
+    content:"";position:absolute;left:0;top:6px;bottom:6px;width:5px;border-radius:4px;background:var(--aurora);
+  }
+  .lead{font-size:17px;color:#3a4250;}
+  .tags{display:flex;flex-wrap:wrap;gap:8px;margin:30px 0 10px;}
+  .pill{font-size:12.5px;padding:5px 12px;border-radius:999px;background:linear-gradient(180deg,#FFF8E8,#FFF);color:#9a7a2e;border:1px solid #F3E2B6;}
+  .pill.alt{background:linear-gradient(180deg,#EFF6FF,#FFF);color:#4f6db0;border-color:#D6E4FF;}
+  .related{margin:34px 0 8px;padding:20px;border-radius:16px;border:1px solid var(--line);background:linear-gradient(180deg,#fff,#F7F9FF);box-shadow:var(--shadow);}
+  .related .rel-title{font-size:15px;font-weight:700;margin-bottom:10px;}
+  .related ul{list-style:none;padding:0;}
+  .related li{margin:8px 0;}
+  .related a{color:#5b7cff;text-decoration:none;}
+  .related a:hover{text-decoration:underline;}
+  .related .rel-empty{color:var(--muted);font-size:14px;}
+  .cta{
+    margin:38px 0 10px;padding:24px;border-radius:18px;border:1px solid var(--line);
+    background:linear-gradient(180deg,#FFFFFF,#F7F9FF);box-shadow:var(--shadow);text-align:center;
+  }
+  .cta .quote{font-size:18px;font-weight:700;background:var(--aurora);-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .cta .hint{font-size:14px;color:var(--muted);margin-top:8px;}
+  footer.site{text-align:center;color:var(--muted);font-size:13px;padding:30px 0 56px;}
+  footer.site a{color:#5b7cff;text-decoration:none;}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="site">
+      <div class="topbtns">
+        <a class="btn home" href="https://focusbottle.readbuddyapp.com/" target="_blank" rel="noopener">Home</a>
+        <a class="btn dl" href="https://play.google.com/store/apps/details?id=com.focusbottle.focus_bottle" target="_blank" rel="noopener">Download App</a>
+      </div>
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="https://focusbottle.readbuddyapp.com/blog/">FocusBottle Journal</a><span class="sep">/</span><a href="https://focusbottle.readbuddyapp.com/blog/?cat=Design">Design</a><span class="sep">/</span><span class="cur">The Bottle I Couldn&#x27;t Download</span></nav>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "FocusBottle Journal", "item": "https://focusbottle.readbuddyapp.com/blog/"}, {"@type": "ListItem", "position": 2, "name": "Design", "item": "https://focusbottle.readbuddyapp.com/blog/?cat=Design"}, {"@type": "ListItem", "position": 3, "name": "The Bottle I Couldn't Download"}]}</script>
+      <h1 class="title">The Bottle I Couldn&#x27;t Download</h1>
+      <div class="meta">2026-10-02 · 4 min read</div>
+    </header>
+
+    <div class="cover">
+      <span class="bokeh b1"></span><span class="bokeh b2"></span>
+      <span class="bokeh b3"></span><span class="bokeh b4"></span>
+    </div>
+
+    <article>
+      <p class="lead">The library gave me three buttons for free. The bottle I had to earn by hand.</p>
+<h2>Three buttons and one bottle</h2><p>FocusBottle is structurally a very small app: three timer lengths, one start button, and a bottle that fills with light while you work. No account, no settings screen, no onboarding. You open it, pick 25, 50, or 90 minutes, and the light begins to move.</p><p>Which is exactly why I did not write its button from scratch. I have done that before — lost most of a week to a Select, of all things, and nearly all of it to keyboard navigation and focus rings I could not see but a user could. Never again. The three buttons took an afternoon because somebody else had already solved them.</p><p>The bottle took much longer. That asymmetry is the whole lesson.</p>
+<h2>What &quot;default&quot; means now</h2><p>A component library used to be a pile of CSS you installed and then spent a month overriding. The newer ones are assembled differently: the interaction and accessibility layer comes from React Aria, the styling and design system come from Tailwind v4, and the library binds the two. What lands in your project is not a pretty button. It is a button that already handles the keyboard, the screen reader, and dark mode, behind a typed API.</p><p>Which is why the pitch quietly changed. It used to be about variety — how many components are in the box. Now it is about default: the claim that you no longer have to decide what a modal should feel like, or how a select should announce itself.</p><p>That is a better thing to sell, because deciding is the expensive part.</p>
+<h2>Teaching an agent your components</h2><p>There is a newer problem, and I hit it constantly. Point an AI coding agent at a page and it will invent a Button from memory — usually a plausible one, occasionally a component that does not exist in your library at all. It writes confidently, and you find out at runtime.</p><p>Several libraries now ship context for exactly that: a machine-readable docs file, an MCP server, an installable skill so the coding agent reads the real component API instead of hallucinating a familiar-sounding one. The improvement in a first draft is not subtle. Plausible code becomes correct code, and you stop reviewing syntax long enough to review intent.</p><p>It is a strange thing to call a feature. But if your library is what the agent reaches for, the agent has to be able to read it.</p>
+<h2>The part you still write yourself</h2><p>None of this is free. A library that saves you the button also asks you to accept some of its opinions about how a button should look and behave. If your product has a visual identity you actually care about, that is a real bill, and it is worth reading before you commit.</p><p>So the split I landed on is this: take the library for everything that is infrastructure — modals, selects, focus management, dark mode — and write the part that is the product. In FocusBottle that part is the glass. Particles drift upward faster as your minutes accumulate, and if you reach for your phone at minute nineteen, the light visibly dims. Small, fussy, hand-built. No library ships it, and none should.</p><p>The joke is that FocusBottle is three numbers and a bottle, and the library did most of the work. But the reason to use it was never that it made the app look good. It was that it bought me the hours to fight with the light instead of with the button that starts it.</p>
+    </article>
+
+    <div class="tags">
+<span class="pill">Design</span><span class="pill alt">react</span><span class="pill alt">design-systems</span><span class="pill alt">ai-coding</span><span class="pill alt">focus</span>
+    </div>
+
+    <div class="cta">
+      <div class="quote">"Take a library for everything that is infrastructure. Write the part that is the product — nobody ships the light in your bottle."</div>
+      <div class="hint">When you start a new screen, ask which half is infrastructure and which half is the product. Then let a library have the first half, and protect your hours for the second.</div>
+    </div>
+
+    <div class="related"><p class="rel-title">Related</p><p class="rel-empty">More 'Design' posts coming soon →</p></div>
+
+    <footer class="site"><a href="/blog/">← Back to blog home</a> · FocusBottle Journal</footer>
+  </div>
+</body>
+</html>

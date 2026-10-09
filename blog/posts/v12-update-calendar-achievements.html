@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>v1.2 Update: Calendar &amp; Achievements Are Live · FocusBottle Journal</title>
+<link rel="icon" href="../assets/ICON5.png" type="image/png">
+<link rel="apple-touch-icon" href="../assets/ICON5.png">
+<meta name="description" content="FocusBottle v1.2 is live: a focus calendar that shows where your time went, and an achievement system that lights quiet badges for streaks and deep sessions. Update notes and what&#x27;s behind them.">
+<link rel="canonical" href="https://focusbottle.readbuddyapp.com/blog/posts/v12-update-calendar-achievements.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "v1.2 Update: Calendar & Achievements Are Live", "datePublished": "2026-08-03", "dateModified": "2026-08-03", "author": {"@type": "Person", "name": "FocusBottle Team"}, "publisher": {"@type": "Organization", "name": "FocusBottle", "logo": {"@type": "ImageObject", "url": "https://focusbottle.readbuddyapp.com/blog/assets/ICON5.png"}}, "description": "FocusBottle v1.2 is live: a focus calendar that shows where your time went, and an achievement system that lights quiet badges for streaks and deep sessions. Update notes and what's behind them.", "keywords": "Product Updates, Product Update, Focus Calendar, Achievement System", "articleSection": "Product Updates", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://focusbottle.readbuddyapp.com/blog/posts/v12-update-calendar-achievements.html"}}</script>
+<style>
+  :root{
+    --bg:#FAFBFF;--ink:#1F2430;--muted:#7A8294;--gold:#F5D486;--card:#FFFFFF;--line:#ECEFF6;
+    --aurora:linear-gradient(100deg,#7FE7C4 0%,#8DB4FF 42%,#C9A7FF 72%,#FFB4D2 100%);
+    --shadow:0 10px 30px rgba(120,140,200,.10);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif;
+    background:var(--bg);color:var(--ink);line-height:1.85;-webkit-font-smoothing:antialiased;
+  }
+  body::before{
+    content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+    background:radial-gradient(480px 480px at 88% -6%,rgba(201,167,255,.16),transparent 60%),
+               radial-gradient(420px 420px at 6% 8%,rgba(127,231,196,.14),transparent 60%);
+  }
+  .wrap{max-width:760px;margin:0 auto;padding:0 22px;}
+  header.site{padding:40px 0 18px;text-align:center;}
+  .topbtns{display:flex;gap:12px;justify-content:center;margin-bottom:22px;}
+  .btn{display:inline-flex;align-items:center;font-size:14px;font-weight:600;text-decoration:none;padding:10px 20px;border-radius:999px;transition:.2s;}
+  .btn.home{color:var(--ink);background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);}
+  .btn.home:hover{transform:translateY(-2px);color:#5b7cff;}
+  .btn.dl{color:#fff;background:var(--aurora);box-shadow:0 8px 22px rgba(141,180,255,.35);}
+  .btn.dl:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(141,180,255,.5);}
+  .breadcrumb{font-size:13px;color:var(--muted);margin:0 0 10px;text-align:center;}
+  .breadcrumb a{color:#5b7cff;text-decoration:none;}
+  .breadcrumb .sep{margin:0 8px;color:#c4ccda;}
+  .breadcrumb .cur{color:var(--ink);}
+  .brand{font-size:14px;color:var(--muted);letter-spacing:.5px;}
+  .brand a{color:#5b7cff;text-decoration:none;}
+  h1.title{font-size:34px;font-weight:800;margin:14px 0 6px;line-height:1.35;}
+  .meta{font-size:13.5px;color:var(--muted);margin-bottom:26px;}
+
+  .cover{
+    border-radius:18px;margin:8px 0 30px;overflow:hidden;
+    background:linear-gradient(135deg,#EAF6FF 0%,#F3ECFF 50%,#FFEFF6 100%);
+  }
+  .cover img{display:block;width:100%;height:auto;}
+
+  article{font-size:16.5px;color:#333a47;}
+  article p{margin:16px 0;}
+  article h2{
+    font-size:21px;margin:34px 0 6px;padding-left:13px;position:relative;
+  }
+  article h2::before{
+    content:"";position:absolute;left:0;top:6px;bottom:6px;width:5px;border-radius:4px;background:var(--aurora);
+  }
+  .lead{font-size:17px;color:#3a4250;}
+
+  .tags{display:flex;flex-wrap:wrap;gap:8px;margin:30px 0 10px;}
+  .pill{font-size:12.5px;padding:5px 12px;border-radius:999px;background:linear-gradient(180deg,#FFF8E8,#FFF);color:#9a7a2e;border:1px solid #F3E2B6;}
+  .pill.alt{background:linear-gradient(180deg,#EFF6FF,#FFF);color:#4f6db0;border-color:#D6E4FF;}
+
+  .related{margin:34px 0 8px;padding:20px;border-radius:16px;border:1px solid var(--line);background:linear-gradient(180deg,#fff,#F7F9FF);box-shadow:var(--shadow);}
+  .related .rel-title{font-size:15px;font-weight:700;margin-bottom:10px;}
+  .related ul{list-style:none;padding:0;}
+  .related li{margin:8px 0;}
+  .related a{color:#5b7cff;text-decoration:none;}
+  .related a:hover{text-decoration:underline;}
+  .related .rel-empty{color:var(--muted);font-size:14px;}
+
+  .cta{
+    margin:38px 0 10px;padding:24px;border-radius:18px;border:1px solid var(--line);
+    background:linear-gradient(180deg,#FFFFFF,#F7F9FF);box-shadow:var(--shadow);text-align:center;
+  }
+  .cta .quote{font-size:18px;font-weight:700;background:var(--aurora);-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .cta .hint{font-size:14px;color:var(--muted);margin-top:8px;}
+
+  footer.site{text-align:center;color:var(--muted);font-size:13px;padding:30px 0 56px;}
+  footer.site a{color:#5b7cff;text-decoration:none;}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="site">
+      <div class="topbtns">
+        <a class="btn home" href="https://focusbottle.readbuddyapp.com/" target="_blank" rel="noopener">Home</a>
+        <a class="btn dl" href="https://play.google.com/store/apps/details?id=com.focusbottle.focus_bottle" target="_blank" rel="noopener">Download App</a>
+      </div>
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="https://focusbottle.readbuddyapp.com/blog/">FocusBottle Journal</a><span class="sep">/</span><a href="https://focusbottle.readbuddyapp.com/blog/?cat=Product Updates">Product Updates</a><span class="sep">/</span><span class="cur">v1.2 Update: Calendar &amp; Achievements Are Live</span></nav>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "FocusBottle Journal", "item": "https://focusbottle.readbuddyapp.com/blog/"}, {"@type": "ListItem", "position": 2, "name": "Product Updates", "item": "https://focusbottle.readbuddyapp.com/blog/?cat=Product Updates"}, {"@type": "ListItem", "position": 3, "name": "v1.2 Update: Calendar & Achievements Are Live"}]}</script>
+      <h1 class="title">v1.2 Update: Calendar &amp; Achievements Are Live</h1>
+      <div class="meta">2026-08-03 · 8 min read</div>
+    </header>
+
+    <div class="cover">
+      <img src="../assets/calendar_update_cover.jpg" alt="FocusBottle v1.2 — the new focus calendar and the achievement badges you can light" />
+    </div>
+
+    <article>
+      <p class="lead">v1.2 is out. It's a quieter release than the number suggests, and that's on purpose. After the first version shipped, the same note kept coming back from people: focusing in the moment feels good, but a week later nobody could remember where the time actually went. So this update is built around two things — a focus calendar that shows you where your days went, and an achievement system that gives the long, quiet grind a little feedback. Neither is a new bottle skin. They're the infrastructure underneath "collecting light," the part that lets you look back, and more usefully, keep going week after week.</p>
+<h2>The focus calendar: seeing where a week actually went</h2>
+<p>The v1.2 focus calendar lays out each day's focus records in order — how many lights you lit, and whether you ran the 25, 50, or 90-minute track — so a whole week reads at a glance instead of from memory. The empty days stay visible on purpose. I left them in because admitting "I didn't focus today" is the honest start of a review, not something to hide. When the gaps are there without shame, you start asking better questions about why they happened. Under the hood I lost about two days to a stubborn problem: I wanted the calendar and the Pomodoro timer to animate together live as a session ran, but on lower-end phones the screen started dropping frames and felt sluggish. In the end I rendered after the session saved to storage. The boring solution held steady — and shipping something smooth on a three-year-old phone matters more to me than a clever animation.</p>
+<h2>The achievement system: feedback for the long game</h2>
+<p>The other half of v1.2 is the achievement system. Let me say plainly what it isn't: it's not a leaderboard. No ranking, no quiet pressure to out-focus strangers. It just lights a small badge when you hit certain nodes — a seven-day streak, one unbroken 90-minute session, your first ten sessions. What I actually wanted to build was a way to be seen by yourself. The streak you notice is yours alone. And share cards have supported one-tap generation for a while now: post your day's light bottle to a friend and invite them to collect light alongside you. That works better than any slogan, because it's an invitation, not a brag. Taken together, v1.2 was never about impressing. It was about giving the quiet daily act of focusing a surface you can stand on.</p>
+<h2>What I left out — and what's next</h2>
+<p>I'll be straight about the things I skipped. A few of you asked for cross-device sync; right now that's still limited by the no-sign-up design, and I didn't want to bolt on something flaky just to tick a box. Next up is making the calendar smarter — a month view, clearer streaks, maybe a gentle nudge on the days you'd usually skip. If you're new to how the light itself evolves, <a href="../glass-bottle-stage-white-light.html" style="color:#5b7cff;">the glass bottle stage</a> is where everyone begins; the white light there is just the start of a much longer tower. As always, I'd rather ship two things that actually hold than ten that wobble. v1.2 is the two things done right.</p>
+    </article>
+
+    <div class="tags">
+<span class="pill">Product Updates</span>
+      <span class="pill alt">Product Update</span>
+      <span class="pill alt">Focus Calendar</span>
+      <span class="pill alt">Achievement System</span>
+    </div>
+
+    <div class="cta">
+      <div class="quote">"Collect the light first; the story writes itself."</div>
+      <div class="hint">Finish one focus session in FocusBottle, and let the light slowly glow →</div>
+    </div>
+
+    <div class="related"><p class="rel-title">Related</p><p class="rel-empty">More 'Product Updates' posts coming soon →</p></div>
+
+    <footer class="site"><a href="../index.html">← Back to blog home</a> · FocusBottle Journal</footer>
+  </div>
+</body>
+</html>

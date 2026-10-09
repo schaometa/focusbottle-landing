@@ -1,0 +1,20 @@
+# robots.txt for FocusBottle
+# https://focusbottle.readbuddyapp.com
+
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /api/
+
+# Google
+User-agent: Googlebot
+Allow: /
+Allow: /images/
+
+# Bing
+User-agent: Bingbot
+Allow: /
+
+# Sitemap
+Sitemap: https://focusbottle.readbuddyapp.com/sitemap.xml
+Sitemap: https://focusbottle.readbuddyapp.com/blog/sitemap.xml

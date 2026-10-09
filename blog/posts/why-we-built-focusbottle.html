@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Why We Built FocusBottle · FocusBottle Journal</title>
+<link rel="icon" href="../assets/ICON5.png" type="image/png">
+<link rel="apple-touch-icon" href="../assets/ICON5.png">
+<meta name="description" content="Why we built FocusBottle: not another timer, but a way to make focus visible, calm, and collectable — with a focus timer, focus calendar, task management, white noise, and a Time Collector that turns attention into light.">
+<meta property="og:title" content="Why We Built FocusBottle">
+<meta property="og:description" content="We didn't set out to build another timer. We wanted to make focus something you can see, feel, and keep.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://focusbottle.readbuddyapp.com/blog/posts/why-we-built-focusbottle.html">
+<meta property="og:image" content="https://focusbottle.readbuddyapp.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Why We Built FocusBottle">
+<meta name="twitter:description" content="We didn't set out to build another timer. We wanted to make focus something you can see, feel, and keep.">
+<link rel="canonical" href="https://focusbottle.readbuddyapp.com/blog/posts/why-we-built-focusbottle.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Why We Built FocusBottle", "datePublished": "2026-08-10", "dateModified": "2026-08-10", "author": {"@type": "Person", "name": "FocusBottle Team"}, "publisher": {"@type": "Organization", "name": "FocusBottle", "logo": {"@type": "ImageObject", "url": "https://focusbottle.readbuddyapp.com/blog/assets/ICON5.png"}}, "description": "Why we built FocusBottle: not another timer, but a way to make focus visible, calm, and collectable — with a focus timer, focus calendar, task management, white noise, and a Time Collector that turns attention into light.", "keywords": "Focus App, Productivity, Focus Timer, White Noise, Time Management, Focus Method", "articleSection": "User Story", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://focusbottle.readbuddyapp.com/blog/posts/why-we-built-focusbottle.html"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "FocusBottle Journal", "item": "https://focusbottle.readbuddyapp.com/blog/"}, {"@type": "ListItem", "position": 2, "name": "User Story", "item": "https://focusbottle.readbuddyapp.com/blog/?cat=User Story"}, {"@type": "ListItem", "position": 3, "name": "Why We Built FocusBottle"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is FocusBottle?", "acceptedAnswer": {"@type": "Answer", "text": "FocusBottle is a focus companion that helps you stay in deep work and see your progress. It combines a focus timer, a focus calendar, task management, and white-noise soundscapes, then collects every session into visible light you can look back on."}}, {"@type": "Question", "name": "How is FocusBottle different from a normal Pomodoro timer?", "acceptedAnswer": {"@type": "Answer", "text": "Most timers only track time. FocusBottle also changes how focus feels: particles gather as you lean in, white noise settles your mind, and each session is collected as light. The point is not just to measure attention, but to make focusing something you can sense and keep."}}, {"@type": "Question", "name": "What are FocusBottle's main features?", "acceptedAnswer": {"@type": "Answer", "text": "A focus timer with particle feedback, a focus calendar that shows where your time went, task management to give focus direction, built-in white-noise tracks (rain, ocean, cafe, wind), and a Time Collector that turns every focus session into light."}}]}</script>
+<style>
+  :root{
+    --bg:#FAFBFF;--ink:#1F2430;--muted:#7A8294;--gold:#F5D486;--card:#FFFFFF;--line:#ECEFF6;
+    --aurora:linear-gradient(100deg,#7FE7C4 0%,#8DB4FF 42%,#C9A7FF 72%,#FFB4D2 100%);
+    --shadow:0 10px 30px rgba(120,140,200,.10);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif;
+    background:var(--bg);color:var(--ink);line-height:1.85;-webkit-font-smoothing:antialiased;
+  }
+  body::before{
+    content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+    background:radial-gradient(480px 480px at 88% -6%,rgba(201,167,255,.16),transparent 60%),
+               radial-gradient(420px 420px at 6% 8%,rgba(127,231,196,.14),transparent 60%);
+  }
+  .wrap{max-width:760px;margin:0 auto;padding:0 22px;}
+  header.site{padding:40px 0 18px;text-align:center;}
+  .topbtns{display:flex;gap:12px;justify-content:center;margin-bottom:22px;}
+  .btn{display:inline-flex;align-items:center;font-size:14px;font-weight:600;text-decoration:none;padding:10px 20px;border-radius:999px;transition:.2s;}
+  .btn.home{color:var(--ink);background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);}
+  .btn.home:hover{transform:translateY(-2px);color:#5b7cff;}
+  .btn.dl{color:#fff;background:var(--aurora);box-shadow:0 8px 22px rgba(141,180,255,.35);}
+  .btn.dl:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(141,180,255,.5);}
+  .breadcrumb{font-size:13px;color:var(--muted);margin:0 0 10px;text-align:center;}
+  .breadcrumb a{color:#5b7cff;text-decoration:none;}
+  .breadcrumb .sep{margin:0 8px;color:#c4ccda;}
+  .breadcrumb .cur{color:var(--ink);}
+  .brand{font-size:14px;color:var(--muted);letter-spacing:.5px;}
+  .brand a{color:#5b7cff;text-decoration:none;}
+  h1.title{font-size:34px;font-weight:800;margin:14px 0 6px;line-height:1.35;}
+  .meta{font-size:13.5px;color:var(--muted);margin-bottom:26px;}
+
+  .cover{
+    height:220px;border-radius:18px;margin:8px 0 30px;position:relative;overflow:hidden;
+    background:linear-gradient(135deg,#EAF6FF 0%,#F3ECFF 50%,#FFEFF6 100%);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .cover .bokeh{position:absolute;border-radius:50%;filter:blur(2px);opacity:.6;}
+  .cover .b1{width:64px;height:64px;left:60px;top:40px;background:#FFE6A8;box-shadow:0 0 30px #FFE6A8;}
+  .cover .b2{width:40px;height:40px;right:90px;top:34px;background:#BFE9FF;box-shadow:0 0 28px #BFE9FF;}
+  .cover .b3{width:30px;height:30px;right:150px;bottom:44px;background:#E7C9FF;box-shadow:0 0 26px #E7C9FF;}
+  .cover .b4{width:20px;height:20px;left:130px;bottom:40px;background:#C8FFE6;box-shadow:0 0 22px #C8FFE6;}
+
+  article{font-size:16.5px;color:#333a47;}
+  article p{margin:16px 0;}
+  article h2{
+    font-size:21px;margin:34px 0 6px;padding-left:13px;position:relative;
+  }
+  article h2::before{
+    content:"";position:absolute;left:0;top:6px;bottom:6px;width:5px;border-radius:4px;background:var(--aurora);
+  }
+  .lead{font-size:17px;color:#3a4250;}
+
+  .feature{display:flex;gap:14px;align-items:flex-start;margin:14px 0;padding:14px 16px;border-radius:14px;background:linear-gradient(180deg,#fff,#F7F9FF);border:1px solid var(--line);box-shadow:var(--shadow);}
+  .feature .ic{flex:0 0 34px;height:34px;border-radius:10px;background:var(--aurora);box-shadow:0 6px 16px rgba(141,180,255,.3);}
+  .feature .ft{font-weight:700;font-size:16px;margin:0 0 2px;}
+  .feature .fd{font-size:14.5px;color:#4a5160;margin:0;}
+
+  .tags{display:flex;flex-wrap:wrap;gap:8px;margin:30px 0 10px;}
+  .pill{font-size:12.5px;padding:5px 12px;border-radius:999px;background:linear-gradient(180deg,#FFF8E8,#FFF);color:#9a7a2e;border:1px solid #F3E2B6;}
+  .pill.alt{background:linear-gradient(180deg,#EFF6FF,#FFF);color:#4f6db0;border-color:#D6E4FF;}
+
+  .faq{margin:34px 0 8px;padding:22px;border-radius:16px;border:1px solid var(--line);background:linear-gradient(180deg,#fff,#F7F9FF);box-shadow:var(--shadow);}
+  .faq .faq-title{font-size:16px;font-weight:700;margin-bottom:14px;}
+  .faq .q{font-weight:700;font-size:15.5px;margin:14px 0 4px;color:var(--ink);}
+  .faq .a{font-size:14.5px;color:#4a5160;margin:0;}
+
+  .related{margin:34px 0 8px;padding:20px;border-radius:16px;border:1px solid var(--line);background:linear-gradient(180deg,#fff,#F7F9FF);box-shadow:var(--shadow);}
+  .related .rel-title{font-size:15px;font-weight:700;margin-bottom:10px;}
+  .related ul{list-style:none;padding:0;}
+  .related li{margin:8px 0;}
+  .related a{color:#5b7cff;text-decoration:none;}
+  .related a:hover{text-decoration:underline;}
+
+  .cta{
+    margin:38px 0 10px;padding:24px;border-radius:18px;border:1px solid var(--line);
+    background:linear-gradient(180deg,#FFFFFF,#F7F9FF);box-shadow:var(--shadow);text-align:center;
+  }
+  .cta .quote{font-size:18px;font-weight:700;background:var(--aurora);-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .cta .hint{font-size:14px;color:var(--muted);margin-top:8px;}
+
+  footer.site{text-align:center;color:var(--muted);font-size:13px;padding:30px 0 56px;}
+  footer.site a{color:#5b7cff;text-decoration:none;}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="site">
+      <div class="topbtns">
+        <a class="btn home" href="https://focusbottle.readbuddyapp.com/" target="_blank" rel="noopener">Home</a>
+        <a class="btn dl" href="https://play.google.com/store/apps/details?id=com.focusbottle.focus_bottle" target="_blank" rel="noopener">Download App</a>
+      </div>
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="https://focusbottle.readbuddyapp.com/blog/">FocusBottle Journal</a><span class="sep">/</span><a href="https://focusbottle.readbuddyapp.com/blog/?cat=User Story">User Story</a><span class="sep">/</span><span class="cur">Why We Built FocusBottle</span></nav>
+      <h1 class="title">Why We Built FocusBottle</h1>
+      <div class="meta">2026-08-10 · 6 min read</div>
+    </header>
+
+    <div class="cover">
+      <span class="bokeh b1"></span><span class="bokeh b2"></span>
+      <span class="bokeh b3"></span><span class="bokeh b4"></span>
+    </div>
+
+    <article>
+      <p class="lead">We didn't set out to build another timer. We wanted to make focus something you can <em>see</em>, <em>feel</em>, and <em>keep</em> — a bottle that collects your attention into light.</p>
+
+<h2>Because time always slips away without us noticing</h2>
+<p>The reason we built FocusBottle is personal. Every day we face the same thing: we sit at our desks for hours, yet when we look back, we can't recall where the time went. It's not that we did nothing — it's that our attention keeps getting sliced into smaller and smaller pieces. One notification, one popup, one "I'll just check quickly" impulse, and focus leaks away like sand through our fingers, faster the harder we clutch.</p>
+<p>There are plenty of timer tools out there, but most of them only <em>track</em> time — they don't <em>help you get into</em> a focused state. What we wanted was something that makes focus visible, steady, and lasting.</p>
+
+<h2>So we built it like a bottle</h2>
+<p>The name <strong>FocusBottle</strong> is itself a metaphor: gather the scattered attention, like water, and pour it into one bottle. It isn't just another Pomodoro timer. It's a small system rebuilt around the idea of focus:</p>
+
+<div class="feature"><span class="ic"></span><div><p class="ft">Focus timer, made visible</p><p class="fd">The basic starting point — but with particle animation that externalizes your state. The more immersed you are, the calmer and more gathered the particles become. Focus stops being an abstract number and turns into something alive in front of you.</p></div></div>
+
+<div class="feature"><span class="ic"></span><div><p class="ft">Focus calendar</p><p class="fd">Drop every focus session onto a date. You no longer just see "what I did today," but "what I gave my time to this week, this month." Focus gains a trail — and only with a trail does it compound.</p></div></div>
+
+<div class="feature"><span class="ic"></span><div><p class="ft">Task management</p><p class="fd">Focus needs direction. Break tasks down, slot them into the calendar, and the timer finally has a purpose instead of staring at a blank screen.</p></div></div>
+
+<div class="feature"><span class="ic"></span><div><p class="ft">White noise</p><p class="fd">Often we get distracted because the environment is too loud or too quiet. White noise helps the brain switch off background noise and slide into deep work faster.</p></div></div>
+
+<div class="feature"><span class="ic"></span><div><p class="ft">Time Collector — the soul of it</p><p class="fd">This is what we call the heart of FocusBottle. You aren't just saving hours; you're collecting every stretch of life you treated with care, turned into light you can look back on.</p></div></div>
+
+<h2>What it's really for</h2>
+<p>If we had to say it in one line: FocusBottle isn't solving an "efficiency" problem, but a <em>relationship</em> problem — your relationship with time.</p>
+<p>Our generation isn't short on tools; what we're short on is a sense of control over our own time and a feeling of calm while focusing. Tracking attention is one thing. <strong>Changing how attention feels</strong> is another — and it's the harder, more meaningful one. The particles will dance, the calendar will accumulate, the white noise will hold you, and all you need to do is begin.</p>
+
+<div class="faq">
+  <div class="faq-title">FAQ</div>
+  <p class="q">What is FocusBottle?</p>
+  <p class="a">FocusBottle is a focus companion that helps you stay in deep work and see your progress. It combines a focus timer, a focus calendar, task management, and white-noise soundscapes, then collects every session into visible light you can look back on.</p>
+  <p class="q">How is FocusBottle different from a normal Pomodoro timer?</p>
+  <p class="a">Most timers only track time. FocusBottle also changes how focus feels: particles gather as you lean in, white noise settles your mind, and each session is collected as light. The point is not just to measure attention, but to make focusing something you can sense and keep.</p>
+  <p class="q">What are FocusBottle's main features?</p>
+  <p class="a">A focus timer with particle feedback, a focus calendar that shows where your time went, task management to give focus direction, built-in white-noise tracks (rain, ocean, cafe, wind), and a Time Collector that turns every focus session into light.</p>
+</div>
+
+    </article>
+
+    <div class="tags">
+<span class="pill">User Story</span>
+      <span class="pill alt">Focus Method</span>
+      <span class="pill alt">Product Story</span>
+      <span class="pill alt">Time Collector</span>
+    </div>
+
+    <div class="cta">
+      <div class="quote">"Your every moment of focus deserves to be kept."</div>
+      <div class="hint">Open FocusBottle, start one session, and watch the light gather →</div>
+    </div>
+
+    <div class="related"><p class="rel-title">Related</p><ul><li><a href="posts/first-open-focusbottle.html">Open FocusBottle for the First Time: Collect Light in 3 Minutes</a></li><li><a href="posts/glass-bottle-stage-white-light.html">The Glass Bottle Stage: How White Light Is Forged</a></li></ul></div>
+
+    <footer class="site"><a href="../index.html">← Back to blog home</a> · FocusBottle Journal</footer>
+  </div>
+</body>
+</html>

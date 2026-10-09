@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>FocusBottle, and the Sign-In That Needed No Identity Service · FocusBottle Journal</title>
+<link rel="icon" href="../assets/ICON5.png" type="image/png">
+<link rel="apple-touch-icon" href="../assets/ICON5.png">
+<meta name="description" content="Nineteen minutes into a FocusBottle block my hand drifted toward the phone and the light in the bottle dimmed before it got there. I had gone to look up how other apps handle login. Nearly all of them hand the whole question to someone else — and it turns out you do not have to.">
+<link rel="canonical" href="https://focusbottle.readbuddyapp.com/blog/posts/focusbottle-signin-without-an-identity-service.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "FocusBottle, and the Sign-In That Needed No Identity Service", "datePublished": "2026-09-27", "dateModified": "2026-09-27", "author": {"@type": "Person", "name": "FocusBottle Team"}, "publisher": {"@type": "Organization", "name": "FocusBottle", "logo": {"@type": "ImageObject", "url": "https://focusbottle.readbuddyapp.com/blog/assets/ICON5.png"}}, "description": "Nineteen minutes into a FocusBottle block my hand drifted toward the phone and the light in the bottle dimmed before it got there. I had gone to look up how other apps handle login. Nearly all of them hand the whole question to someone else — and it turns out you do not have to.", "keywords": "Indie Dev, Auth, React Native", "articleSection": "Engineering", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://focusbottle.readbuddyapp.com/blog/posts/focusbottle-signin-without-an-identity-service.html"}}</script>
+<style>
+  :root{
+    --bg:#FAFBFF;--ink:#1F2430;--muted:#7A8294;--gold:#F5D486;--card:#FFFFFF;--line:#ECEFF6;
+    --aurora:linear-gradient(100deg,#7FE7C4 0%,#8DB4FF 42%,#C9A7FF 72%,#FFB4D2 100%);
+    --shadow:0 10px 30px rgba(120,140,200,.10);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif;
+    background:var(--bg);color:var(--ink);line-height:1.85;-webkit-font-smoothing:antialiased;
+  }
+  body::before{
+    content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+    background:radial-gradient(480px 480px at 88% -6%,rgba(201,167,255,.16),transparent 60%),
+               radial-gradient(420px 420px at 6% 8%,rgba(127,231,196,.14),transparent 60%);
+  }
+  .wrap{max-width:760px;margin:0 auto;padding:0 22px;}
+  header.site{padding:40px 0 18px;text-align:center;}
+  .topbtns{display:flex;gap:12px;justify-content:center;margin-bottom:22px;}
+  .btn{display:inline-flex;align-items:center;font-size:14px;font-weight:600;text-decoration:none;padding:10px 20px;border-radius:999px;transition:.2s;}
+  .btn.home{color:var(--ink);background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);}
+  .btn.home:hover{transform:translateY(-2px);color:#5b7cff;}
+  .btn.dl{color:#fff;background:var(--aurora);box-shadow:0 8px 22px rgba(141,180,255,.35);}
+  .btn.dl:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(141,180,255,.5);}
+  .breadcrumb{font-size:13px;color:var(--muted);margin:0 0 10px;text-align:center;}
+  .breadcrumb a{color:#5b7cff;text-decoration:none;}
+  .breadcrumb .sep{margin:0 8px;color:#c4ccda;}
+  .breadcrumb .cur{color:var(--ink);}
+  .brand{font-size:14px;color:var(--muted);letter-spacing:.5px;}
+  .brand a{color:#5b7cff;text-decoration:none;}
+  h1.title{font-size:34px;font-weight:800;margin:14px 0 6px;line-height:1.35;}
+  .meta{font-size:13.5px;color:var(--muted);margin-bottom:26px;}
+  .cover{
+    height:220px;border-radius:18px;margin:8px 0 30px;position:relative;overflow:hidden;
+    background:linear-gradient(135deg,#EAF6FF 0%,#F3ECFF 50%,#FFEFF6 100%);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .cover .bokeh{position:absolute;border-radius:50%;filter:blur(2px);opacity:.6;}
+  .cover .b1{width:64px;height:64px;left:60px;top:40px;background:#FFE6A8;box-shadow:0 0 30px #FFE6A8;}
+  .cover .b2{width:40px;height:40px;right:90px;top:34px;background:#BFE9FF;box-shadow:0 0 28px #BFE9FF;}
+  .cover .b3{width:30px;height:30px;right:150px;bottom:44px;background:#E7C9FF;box-shadow:0 0 26px #E7C9FF;}
+  .cover .b4{width:20px;height:20px;left:130px;bottom:40px;background:#C8FFE6;box-shadow:0 0 22px #C8FFE6;}
+  article{font-size:16.5px;color:#333a47;}
+  article p{margin:16px 0;}
+  article h2{
+    font-size:21px;margin:34px 0 6px;padding-left:13px;position:relative;
+  }
+  article h2::before{
+    content:"";position:absolute;left:0;top:6px;bottom:6px;width:5px;border-radius:4px;background:var(--aurora);
+  }
+  .lead{font-size:17px;color:#3a4250;}
+  .tags{display:flex;flex-wrap:wrap;gap:8px;margin:30px 0 10px;}
+  .pill{font-size:12.5px;padding:5px 12px;border-radius:999px;background:linear-gradient(180deg,#FFF8E8,#FFF);color:#9a7a2e;border:1px solid #F3E2B6;}
+  .pill.alt{background:linear-gradient(180deg,#EFF6FF,#FFF);color:#4f6db0;border-color:#D6E4FF;}
+  .related{margin:34px 0 8px;padding:20px;border-radius:16px;border:1px solid var(--line);background:linear-gradient(180deg,#fff,#F7F9FF);box-shadow:var(--shadow);}
+  .related .rel-title{font-size:15px;font-weight:700;margin-bottom:10px;}
+  .related ul{list-style:none;padding:0;}
+  .related li{margin:8px 0;}
+  .related a{color:#5b7cff;text-decoration:none;}
+  .related a:hover{text-decoration:underline;}
+  .related .rel-empty{color:var(--muted);font-size:14px;}
+  .cta{
+    margin:38px 0 10px;padding:24px;border-radius:18px;border:1px solid var(--line);
+    background:linear-gradient(180deg,#FFFFFF,#F7F9FF);box-shadow:var(--shadow);text-align:center;
+  }
+  .cta .quote{font-size:18px;font-weight:700;background:var(--aurora);-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .cta .hint{font-size:14px;color:var(--muted);margin-top:8px;}
+  footer.site{text-align:center;color:var(--muted);font-size:13px;padding:30px 0 56px;}
+  footer.site a{color:#5b7cff;text-decoration:none;}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="site">
+      <div class="topbtns">
+        <a class="btn home" href="https://focusbottle.readbuddyapp.com/" target="_blank" rel="noopener">Home</a>
+        <a class="btn dl" href="https://play.google.com/store/apps/details?id=com.focusbottle.focus_bottle" target="_blank" rel="noopener">Download App</a>
+      </div>
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="https://focusbottle.readbuddyapp.com/blog/">FocusBottle Journal</a><span class="sep">/</span><a href="https://focusbottle.readbuddyapp.com/blog/?cat=Engineering">Engineering</a><span class="sep">/</span><span class="cur">FocusBottle, and the Sign-In That Needed No Identity Service</span></nav>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "FocusBottle Journal", "item": "https://focusbottle.readbuddyapp.com/blog/"}, {"@type": "ListItem", "position": 2, "name": "Engineering", "item": "https://focusbottle.readbuddyapp.com/blog/?cat=Engineering"}, {"@type": "ListItem", "position": 3, "name": "FocusBottle, and the Sign-In That Needed No Identity Service"}]}</script>
+      <h1 class="title">FocusBottle, and the Sign-In That Needed No Identity Service</h1>
+      <div class="meta">2026-09-27 · 4 min read</div>
+    </header>
+
+    <div class="cover">
+      <span class="bokeh b1"></span><span class="bokeh b2"></span>
+      <span class="bokeh b3"></span><span class="bokeh b4"></span>
+    </div>
+
+    <article>
+      <p class="lead">Nineteen minutes into a FocusBottle block my hand drifted toward the phone and the light in the bottle dimmed before it got there. I had gone to look up how other apps handle login. Nearly all of them hand the whole question to someone else — and it turns out you do not have to.</p>
+<h2>Nothing between you and the timer</h2><p><em>FocusBottle</em> keeps almost nothing in front of you on purpose. You pick twenty-five, fifty or ninety minutes, and a bottle of small light particles dims as your attention drifts. There is no account, no preferences screen, no setup step standing between you and the block you sat down to do.</p><p>That is exactly why, the week sign-in finally became necessary, I wanted the smallest version of it. I was nineteen minutes into a fifty-minute session when my hand went toward the phone, and the light in the bottle dimmed before my fingers arrived. What I had wanted to look up was how other apps handle login. The answer, over and over, was that they hand the entire question to someone else.</p>
+<h2>A token you can verify yourself</h2><p>Google sign-in does not require Firebase, and most of the confusion between the two is branding. The library that opens the account chooser belongs to Google; what it hands back is an `id_token`, a signed JWT that states who just agreed to sign in. Everything after that point is a verification you can run on your own machine.</p><p>On the server, one auth library checks three things: the token&#x27;s signature, its expiry, and its audience. Clear those and you trust the identity without ever asking a third party whether it is real. You then find or create a user by their `google_sub`, return a token of your own, and let the app store it. A single verification call replaces an identity service.</p>
+<h2>The one client ID you cannot skip</h2><p>One constraint catches nearly everyone: the token&#x27;s audience — its `aud` claim — must equal a <em>*Web</em>*-type OAuth client ID. Not an Android one. So even a phone-only app needs exactly one Web client, created once and pasted into both the app and the server, so the two sides agree on who the token was issued for.</p><p>It reads like a formality until it is not. The phone can only produce a token stamped with that audience, and the server can only accept that same audience. Get it wrong and every login fails at the single step that has no user-facing error message.</p>
+<h2>Why this fits an app that asks for nothing</h2><p>The shape of the result ends up matching the rest of the product. FocusBottle&#x27;s whole promise is that there is nothing to configure before you begin, so its login could not be a vendor dashboard, a config file to download, or a second project to keep alive.</p><p>A signed token, one key, and a server small enough to read in an afternoon keep the same promise for the part users never see. That turned out to be the design constraint worth keeping — not the vendor&#x27;s, mine.</p>
+    </article>
+
+    <div class="tags">
+<span class="pill">Engineering</span><span class="pill alt">Auth</span><span class="pill alt">React Native</span>
+    </div>
+
+    <div class="cta">
+      <div class="quote">"One verification call replaces an entire identity service — as long as you get the audience right."</div>
+      <div class="hint">Start a 25-minute FocusBottle session — no signup, no settings →</div>
+    </div>
+
+    <div class="related"><p class="rel-title">Related · Engineering</p><ul><li><a href="two-fingerprints-and-one-decoy.html">Two Fingerprints, and the One That Is a Decoy</a></li><li><a href="the-guest-who-never-reaches-the-cloud.html">The Guest Who Never Reaches the Cloud</a></li><li><a href="authorized-is-not-the-same-as-connected.html">Authorized Is Not the Same as Connected</a></li><li><a href="the-bottle-kept-glowing.html">The Bottle Kept Glowing. My Dashboard Was Talking to Itself.</a></li><li><a href="the-checks-that-all-passed.html">The Checks That All Passed</a></li><li><a href="one-letter-took-down-the-whole-app.html">One Letter Took Down the Whole App</a></li></ul></div>
+
+    <footer class="site"><a href="../index.html">← Back to blog home</a> · FocusBottle Journal</footer>
+  </div>
+</body>
+</html>

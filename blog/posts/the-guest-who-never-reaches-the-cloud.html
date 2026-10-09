@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>The Guest Who Never Reaches the Cloud · FocusBottle Journal</title>
+<link rel="icon" href="../assets/ICON5.png" type="image/png">
+<link rel="apple-touch-icon" href="../assets/ICON5.png">
+<meta name="description" content="FocusBottle has never asked who I am — you tap a time and the bottle fills with light. That is the standard I now hold every &#x27;skip sign-in&#x27; path to, because a guest is a real user, not a postponed one.">
+<link rel="canonical" href="https://focusbottle.readbuddyapp.com/blog/posts/the-guest-who-never-reaches-the-cloud.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "The Guest Who Never Reaches the Cloud", "datePublished": "2026-09-30", "dateModified": "2026-09-30", "author": {"@type": "Person", "name": "FocusBottle Team"}, "publisher": {"@type": "Organization", "name": "FocusBottle", "logo": {"@type": "ImageObject", "url": "https://focusbottle.readbuddyapp.com/blog/assets/ICON5.png"}}, "description": "FocusBottle has never asked who I am — you tap a time and the bottle fills with light. That is the standard I now hold every 'skip sign-in' path to, because a guest is a real user, not a postponed one.", "keywords": "Auth, Product Design, Indie Dev", "articleSection": "Engineering", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://focusbottle.readbuddyapp.com/blog/posts/the-guest-who-never-reaches-the-cloud.html"}}</script>
+<style>
+  :root{
+    --bg:#FAFBFF;--ink:#1F2430;--muted:#7A8294;--gold:#F5D486;--card:#FFFFFF;--line:#ECEFF6;
+    --aurora:linear-gradient(100deg,#7FE7C4 0%,#8DB4FF 42%,#C9A7FF 72%,#FFB4D2 100%);
+    --shadow:0 10px 30px rgba(120,140,200,.10);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif;
+    background:var(--bg);color:var(--ink);line-height:1.85;-webkit-font-smoothing:antialiased;
+  }
+  body::before{
+    content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+    background:radial-gradient(480px 480px at 88% -6%,rgba(201,167,255,.16),transparent 60%),
+               radial-gradient(420px 420px at 6% 8%,rgba(127,231,196,.14),transparent 60%);
+  }
+  .wrap{max-width:760px;margin:0 auto;padding:0 22px;}
+  header.site{padding:40px 0 18px;text-align:center;}
+  .topbtns{display:flex;gap:12px;justify-content:center;margin-bottom:22px;}
+  .btn{display:inline-flex;align-items:center;font-size:14px;font-weight:600;text-decoration:none;padding:10px 20px;border-radius:999px;transition:.2s;}
+  .btn.home{color:var(--ink);background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);}
+  .btn.home:hover{transform:translateY(-2px);color:#5b7cff;}
+  .btn.dl{color:#fff;background:var(--aurora);box-shadow:0 8px 22px rgba(141,180,255,.35);}
+  .btn.dl:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(141,180,255,.5);}
+  .breadcrumb{font-size:13px;color:var(--muted);margin:0 0 10px;text-align:center;}
+  .breadcrumb a{color:#5b7cff;text-decoration:none;}
+  .breadcrumb .sep{margin:0 8px;color:#c4ccda;}
+  .breadcrumb .cur{color:var(--ink);}
+  .brand{font-size:14px;color:var(--muted);letter-spacing:.5px;}
+  .brand a{color:#5b7cff;text-decoration:none;}
+  h1.title{font-size:34px;font-weight:800;margin:14px 0 6px;line-height:1.35;}
+  .meta{font-size:13.5px;color:var(--muted);margin-bottom:26px;}
+  .cover{
+    height:220px;border-radius:18px;margin:8px 0 30px;position:relative;overflow:hidden;
+    background:linear-gradient(135deg,#EAF6FF 0%,#F3ECFF 50%,#FFEFF6 100%);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .cover .bokeh{position:absolute;border-radius:50%;filter:blur(2px);opacity:.6;}
+  .cover .b1{width:64px;height:64px;left:60px;top:40px;background:#FFE6A8;box-shadow:0 0 30px #FFE6A8;}
+  .cover .b2{width:40px;height:40px;right:90px;top:34px;background:#BFE9FF;box-shadow:0 0 28px #BFE9FF;}
+  .cover .b3{width:30px;height:30px;right:150px;bottom:44px;background:#E7C9FF;box-shadow:0 0 26px #E7C9FF;}
+  .cover .b4{width:20px;height:20px;left:130px;bottom:40px;background:#C8FFE6;box-shadow:0 0 22px #C8FFE6;}
+  article{font-size:16.5px;color:#333a47;}
+  article p{margin:16px 0;}
+  article h2{
+    font-size:21px;margin:34px 0 6px;padding-left:13px;position:relative;
+  }
+  article h2::before{
+    content:"";position:absolute;left:0;top:6px;bottom:6px;width:5px;border-radius:4px;background:var(--aurora);
+  }
+  .lead{font-size:17px;color:#3a4250;}
+  .tags{display:flex;flex-wrap:wrap;gap:8px;margin:30px 0 10px;}
+  .pill{font-size:12.5px;padding:5px 12px;border-radius:999px;background:linear-gradient(180deg,#FFF8E8,#FFF);color:#9a7a2e;border:1px solid #F3E2B6;}
+  .pill.alt{background:linear-gradient(180deg,#EFF6FF,#FFF);color:#4f6db0;border-color:#D6E4FF;}
+  .related{margin:34px 0 8px;padding:20px;border-radius:16px;border:1px solid var(--line);background:linear-gradient(180deg,#fff,#F7F9FF);box-shadow:var(--shadow);}
+  .related .rel-title{font-size:15px;font-weight:700;margin-bottom:10px;}
+  .related ul{list-style:none;padding:0;}
+  .related li{margin:8px 0;}
+  .related a{color:#5b7cff;text-decoration:none;}
+  .related a:hover{text-decoration:underline;}
+  .related .rel-empty{color:var(--muted);font-size:14px;}
+  .cta{
+    margin:38px 0 10px;padding:24px;border-radius:18px;border:1px solid var(--line);
+    background:linear-gradient(180deg,#FFFFFF,#F7F9FF);box-shadow:var(--shadow);text-align:center;
+  }
+  .cta .quote{font-size:18px;font-weight:700;background:var(--aurora);-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .cta .hint{font-size:14px;color:var(--muted);margin-top:8px;}
+  footer.site{text-align:center;color:var(--muted);font-size:13px;padding:30px 0 56px;}
+  footer.site a{color:#5b7cff;text-decoration:none;}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="site">
+      <div class="topbtns">
+        <a class="btn home" href="https://focusbottle.readbuddyapp.com/" target="_blank" rel="noopener">Home</a>
+        <a class="btn dl" href="https://play.google.com/store/apps/details?id=com.focusbottle.focus_bottle" target="_blank" rel="noopener">Download App</a>
+      </div>
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="https://focusbottle.readbuddyapp.com/blog/">FocusBottle Journal</a><span class="sep">/</span><a href="https://focusbottle.readbuddyapp.com/blog/?cat=Engineering">Engineering</a><span class="sep">/</span><span class="cur">The Guest Who Never Reaches the Cloud</span></nav>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "FocusBottle Journal", "item": "https://focusbottle.readbuddyapp.com/blog/"}, {"@type": "ListItem", "position": 2, "name": "Engineering", "item": "https://focusbottle.readbuddyapp.com/blog/?cat=Engineering"}, {"@type": "ListItem", "position": 3, "name": "The Guest Who Never Reaches the Cloud"}]}</script>
+      <h1 class="title">The Guest Who Never Reaches the Cloud</h1>
+      <div class="meta">2026-09-30 · 4 min read</div>
+    </header>
+
+    <div class="cover">
+      <span class="bokeh b1"></span><span class="bokeh b2"></span>
+      <span class="bokeh b3"></span><span class="bokeh b4"></span>
+    </div>
+
+    <article>
+      <p class="lead">FocusBottle has never asked who I am — you tap a time and the bottle fills with light. That is the standard I now hold every &#x27;skip sign-in&#x27; path to, because a guest is a real user, not a postponed one.</p>
+<h2>The button that is really a door</h2><p><em>FocusBottle</em> has never asked who I am. You open it, tap 25, 50 or 90 minutes, and a bottle slowly fills with light while you work — no sign-up, no settings, nothing to remember. So when I finally added sign-in to another app of mine, I wanted its skip path to feel the way FocusBottle feels: the real thing, not a consolation prize.</p><p>That path is usually labelled &quot;Maybe later&quot;, which is a poor name for it. It is not a deferral. It is a <em>mode</em>, and it deserves the same care as the signed-in one.</p>
+<h2>The guest is anonymous, and says so</h2><p>A guest is anonymous in the plainest sense: no id_token, no backend session, no record that they were ever there. Reads do not phone home — they hand back the local defaults, which on a fresh install are empty, and that is the honest answer. No placeholder rows dressed up as data, no spinner waiting on a request that will never be sent.</p>
+<h2>Refuse out loud, or not at all</h2><p>Writing is where a careless guest mode falls apart. When a guest taps save, the app can quietly do nothing — and that silence is the worst possible behaviour, because the user walks away believing their work exists. The version I want refuses out loud: one plain sentence asking them to sign in with Google first, in the same voice as the rest of the interface, no dead refusals, no greyed-out buttons with no explanation.</p><p>A refusal a person can read is a feature. A refusal they have to guess at is a bug report waiting to happen.</p>
+<h2>Prove it with a token you know is worthless</h2><p>There is a tidy way to check the whole chain without trusting the happy path. Send the login endpoint a deliberately invalid id_token. You want a 401 — that single response proves your server actually reached Google and received a rejection, rather than failing locally and blaming the client. Any other answer means the chain was never really tested.</p><p>And the guest path turns out to be the best test of all of it. If you want to know what your app does when nobody is logged in, do not read the code — log out, and use it for ten minutes. FocusBottle starts without asking a question. That is the standard I now hold the other app to.</p>
+    </article>
+
+    <div class="tags">
+<span class="pill">Engineering</span><span class="pill alt">Product Design</span><span class="pill alt">Indie Dev</span>
+    </div>
+
+    <div class="cta">
+      <div class="quote">"A refusal a person can read is a feature. A refusal they have to guess at is a bug report waiting to happen."</div>
+      <div class="hint">Pick 25, 50 or 90 minutes in FocusBottle and start — no account, no settings →</div>
+    </div>
+
+    <div class="related"><p class="rel-title">Related · Engineering</p><ul><li><a href="focusbottle-signin-without-an-identity-service.html">FocusBottle, and the Sign-In That Needed No Identity Service</a></li><li><a href="two-fingerprints-and-one-decoy.html">Two Fingerprints, and the One That Is a Decoy</a></li><li><a href="authorized-is-not-the-same-as-connected.html">Authorized Is Not the Same as Connected</a></li><li><a href="the-bottle-kept-glowing.html">The Bottle Kept Glowing. My Dashboard Was Talking to Itself.</a></li><li><a href="the-checks-that-all-passed.html">The Checks That All Passed</a></li><li><a href="one-letter-took-down-the-whole-app.html">One Letter Took Down the Whole App</a></li></ul></div>
+
+    <footer class="site"><a href="/blog/">← Back to blog home</a> · FocusBottle Journal</footer>
+  </div>
+</body>
+</html>

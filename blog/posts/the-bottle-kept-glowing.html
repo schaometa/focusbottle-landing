@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>The Bottle Kept Glowing. My Dashboard Was Talking to Itself. · FocusBottle Journal</title>
+<link rel="icon" href="../assets/ICON5.png" type="image/png">
+<link rel="apple-touch-icon" href="../assets/ICON5.png">
+<meta name="description" content="A fallback registered too early is not a fallback. It is the only route that exists.">
+<link rel="canonical" href="https://focusbottle.readbuddyapp.com/blog/posts/the-bottle-kept-glowing.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "The Bottle Kept Glowing. My Dashboard Was Talking to Itself.", "datePublished": "2026-10-06", "dateModified": "2026-10-06", "author": {"@type": "Person", "name": "FocusBottle Team"}, "publisher": {"@type": "Organization", "name": "FocusBottle", "logo": {"@type": "ImageObject", "url": "https://focusbottle.readbuddyapp.com/blog/assets/ICON5.png"}}, "description": "A fallback registered too early is not a fallback. It is the only route that exists.", "keywords": "backend, fastapi, routing, debugging, focus", "articleSection": "Engineering", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://focusbottle.readbuddyapp.com/blog/posts/the-bottle-kept-glowing.html"}}</script>
+<style>
+  :root{
+    --bg:#FAFBFF;--ink:#1F2430;--muted:#7A8294;--gold:#F5D486;--card:#FFFFFF;--line:#ECEFF6;
+    --aurora:linear-gradient(100deg,#7FE7C4 0%,#8DB4FF 42%,#C9A7FF 72%,#FFB4D2 100%);
+    --shadow:0 10px 30px rgba(120,140,200,.10);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif;
+    background:var(--bg);color:var(--ink);line-height:1.85;-webkit-font-smoothing:antialiased;
+  }
+  body::before{
+    content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+    background:radial-gradient(480px 480px at 88% -6%,rgba(201,167,255,.16),transparent 60%),
+               radial-gradient(420px 420px at 6% 8%,rgba(127,231,196,.14),transparent 60%);
+  }
+  .wrap{max-width:760px;margin:0 auto;padding:0 22px;}
+  header.site{padding:40px 0 18px;text-align:center;}
+  .topbtns{display:flex;gap:12px;justify-content:center;margin-bottom:22px;}
+  .btn{display:inline-flex;align-items:center;font-size:14px;font-weight:600;text-decoration:none;padding:10px 20px;border-radius:999px;transition:.2s;}
+  .btn.home{color:var(--ink);background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);}
+  .btn.home:hover{transform:translateY(-2px);color:#5b7cff;}
+  .btn.dl{color:#fff;background:var(--aurora);box-shadow:0 8px 22px rgba(141,180,255,.35);}
+  .btn.dl:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(141,180,255,.5);}
+  .breadcrumb{font-size:13px;color:var(--muted);margin:0 0 10px;text-align:center;}
+  .breadcrumb a{color:#5b7cff;text-decoration:none;}
+  .breadcrumb .sep{margin:0 8px;color:#c4ccda;}
+  .breadcrumb .cur{color:var(--ink);}
+  .brand{font-size:14px;color:var(--muted);letter-spacing:.5px;}
+  .brand a{color:#5b7cff;text-decoration:none;}
+  h1.title{font-size:34px;font-weight:800;margin:14px 0 6px;line-height:1.35;}
+  .meta{font-size:13.5px;color:var(--muted);margin-bottom:26px;}
+  .cover{
+    height:220px;border-radius:18px;margin:8px 0 30px;position:relative;overflow:hidden;
+    background:linear-gradient(135deg,#EAF6FF 0%,#F3ECFF 50%,#FFEFF6 100%);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .cover .bokeh{position:absolute;border-radius:50%;filter:blur(2px);opacity:.6;}
+  .cover .b1{width:64px;height:64px;left:60px;top:40px;background:#FFE6A8;box-shadow:0 0 30px #FFE6A8;}
+  .cover .b2{width:40px;height:40px;right:90px;top:34px;background:#BFE9FF;box-shadow:0 0 28px #BFE9FF;}
+  .cover .b3{width:30px;height:30px;right:150px;bottom:44px;background:#E7C9FF;box-shadow:0 0 26px #E7C9FF;}
+  .cover .b4{width:20px;height:20px;left:130px;bottom:40px;background:#C8FFE6;box-shadow:0 0 22px #C8FFE6;}
+  article{font-size:16.5px;color:#333a47;}
+  article p{margin:16px 0;}
+  article h2{
+    font-size:21px;margin:34px 0 6px;padding-left:13px;position:relative;
+  }
+  article h2::before{
+    content:"";position:absolute;left:0;top:6px;bottom:6px;width:5px;border-radius:4px;background:var(--aurora);
+  }
+  .lead{font-size:17px;color:#3a4250;}
+  .tags{display:flex;flex-wrap:wrap;gap:8px;margin:30px 0 10px;}
+  .pill{font-size:12.5px;padding:5px 12px;border-radius:999px;background:linear-gradient(180deg,#FFF8E8,#FFF);color:#9a7a2e;border:1px solid #F3E2B6;}
+  .pill.alt{background:linear-gradient(180deg,#EFF6FF,#FFF);color:#4f6db0;border-color:#D6E4FF;}
+  .related{margin:34px 0 8px;padding:20px;border-radius:16px;border:1px solid var(--line);background:linear-gradient(180deg,#fff,#F7F9FF);box-shadow:var(--shadow);}
+  .related .rel-title{font-size:15px;font-weight:700;margin-bottom:10px;}
+  .related ul{list-style:none;padding:0;}
+  .related li{margin:8px 0;}
+  .related a{color:#5b7cff;text-decoration:none;}
+  .related a:hover{text-decoration:underline;}
+  .related .rel-empty{color:var(--muted);font-size:14px;}
+  .cta{
+    margin:38px 0 10px;padding:24px;border-radius:18px;border:1px solid var(--line);
+    background:linear-gradient(180deg,#FFFFFF,#F7F9FF);box-shadow:var(--shadow);text-align:center;
+  }
+  .cta .quote{font-size:18px;font-weight:700;background:var(--aurora);-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .cta .hint{font-size:14px;color:var(--muted);margin-top:8px;}
+  footer.site{text-align:center;color:var(--muted);font-size:13px;padding:30px 0 56px;}
+  footer.site a{color:#5b7cff;text-decoration:none;}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="site">
+      <div class="topbtns">
+        <a class="btn home" href="https://focusbottle.readbuddyapp.com/" target="_blank" rel="noopener">Home</a>
+        <a class="btn dl" href="https://play.google.com/store/apps/details?id=com.focusbottle.focus_bottle" target="_blank" rel="noopener">Download App</a>
+      </div>
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="https://focusbottle.readbuddyapp.com/blog/">FocusBottle Journal</a><span class="sep">/</span><a href="https://focusbottle.readbuddyapp.com/blog/?cat=Engineering">Engineering</a><span class="sep">/</span><span class="cur">The Bottle Kept Glowing. My Dashboard Was Talking to Itself.</span></nav>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "FocusBottle Journal", "item": "https://focusbottle.readbuddyapp.com/blog/"}, {"@type": "ListItem", "position": 2, "name": "Engineering", "item": "https://focusbottle.readbuddyapp.com/blog/?cat=Engineering"}, {"@type": "ListItem", "position": 3, "name": "The Bottle Kept Glowing. My Dashboard Was Talking to Itself."}]}</script>
+      <h1 class="title">The Bottle Kept Glowing. My Dashboard Was Talking to Itself.</h1>
+      <div class="meta">2026-10-06 · 4 min read</div>
+    </header>
+
+    <div class="cover">
+      <span class="bokeh b1"></span><span class="bokeh b2"></span>
+      <span class="bokeh b3"></span><span class="bokeh b4"></span>
+    </div>
+
+    <article>
+      <p class="lead">A fallback registered too early is not a fallback. It is the only route that exists.</p>
+<h2>Nineteen minutes in</h2><p>FocusBottle is the only timer I&#x27;ve owned that I don&#x27;t have to configure. No account, no settings to negotiate — pick 25, 50 or 90 and the bottle starts filling with light, dimming the moment my attention drifts off it. Yesterday I was nineteen minutes into a fifty when a price alert buzzed and the light went dim. I picked up the phone anyway.</p><p>I opened my trading dashboard to check a single position and found a red badge: broker disconnected. I spent the remaining half hour on it. The broker had been fine the entire time.</p>
+<h2>A route that answers everything</h2><p>The dashboard wasn&#x27;t lying, as far as it knew. Every request it made for data was coming back as a webpage — not an error page, but the app&#x27;s own index.html, served with a friendly 200. Which is the most confusing possible answer to <em>what is my account balance</em>.</p><p>The cause was ordering. The backend registers its API routes, mounts its static assets, and then declares a catch-all route matching any path — the standard trick that lets a single-page app own its own URLs. That catch-all was registered before one small health endpoint. FastAPI matches in declaration order, so it swallowed everything, `/api/*` included. A fallback exists to catch what nothing else claims. Declared too early, it becomes the only route that exists.</p>
+<h2>Nothing was lying, which is why it took so long</h2><p>No exception fired. No 500 in the log. Every layer reported success, and that is precisely why the badge said <em>disconnected</em>: the connection check received HTML and reported, accurately, that it had not reached the broker. The UI was the only honest component in the building.</p><p>The fix has two halves and I like it because of the second. In development, the backend no longer mounts the frontend at all — Vite&#x27;s proxy owns that traffic, as it always should have. In the packaged build, where the fallback is genuinely needed, it now refuses anything starting with `api/` or `ws/` and raises a 404 instead of quietly returning a page. The first half removes the conflict. The second half removes the next version of it.</p>
+<h2>Why the timer only has three buttons</h2><p>FocusBottle is mostly subtraction — no account, no setup, three durations. That isn&#x27;t minimalism for its own sake. A focus session is fragile, and it dies on the first small uncertainty. Make me decide something, or worse, tell me something is broken when it isn&#x27;t, and the thread I was holding is gone.</p><p>The same rule applies to the tools underneath. Every layer that can lie quietly will eventually cost you an evening. Three buttons that always work beat thirty knobs I have to trust.</p>
+    </article>
+
+    <div class="tags">
+<span class="pill">Engineering</span><span class="pill alt">fastapi</span><span class="pill alt">routing</span><span class="pill alt">debugging</span><span class="pill alt">focus</span>
+    </div>
+
+    <div class="cta">
+      <div class="quote">"A fallback exists to catch what nothing else claims. Declare it too early and it becomes the only route there is."</div>
+      <div class="hint">When a request succeeds but comes back wrong, suspect order before logic. Most silent failures are a rule that ran before the one you meant.</div>
+    </div>
+
+    <div class="related"><p class="rel-title">Related · Engineering</p><ul><li><a href="focusbottle-signin-without-an-identity-service.html">FocusBottle, and the Sign-In That Needed No Identity Service</a></li><li><a href="two-fingerprints-and-one-decoy.html">Two Fingerprints, and the One That Is a Decoy</a></li><li><a href="the-guest-who-never-reaches-the-cloud.html">The Guest Who Never Reaches the Cloud</a></li><li><a href="authorized-is-not-the-same-as-connected.html">Authorized Is Not the Same as Connected</a></li><li><a href="the-checks-that-all-passed.html">The Checks That All Passed</a></li><li><a href="one-letter-took-down-the-whole-app.html">One Letter Took Down the Whole App</a></li></ul></div>
+
+    <footer class="site"><a href="/blog/">← Back to blog home</a> · FocusBottle Journal</footer>
+  </div>
+</body>
+</html>
