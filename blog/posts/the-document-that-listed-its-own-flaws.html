@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>The Document That Listed Its Own Flaws · FocusBottle Journal</title>
+<link rel="icon" href="../assets/ICON5.png" type="image/png">
+<link rel="apple-touch-icon" href="../assets/ICON5.png">
+<meta name="description" content="A limitation you have not written down is still a limitation. It just picks a worse moment to be found.">
+<link rel="canonical" href="https://focusbottle.readbuddyapp.com/blog/posts/the-document-that-listed-its-own-flaws.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "The Document That Listed Its Own Flaws", "datePublished": "2026-10-14", "dateModified": "2026-10-14", "author": {"@type": "Person", "name": "FocusBottle Team"}, "publisher": {"@type": "Organization", "name": "FocusBottle", "logo": {"@type": "ImageObject", "url": "https://focusbottle.readbuddyapp.com/blog/assets/ICON5.png"}}, "description": "A limitation you have not written down is still a limitation. It just picks a worse moment to be found.", "keywords": "documentation, honesty, indie dev, product, focus", "articleSection": "Field notes", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://focusbottle.readbuddyapp.com/blog/posts/the-document-that-listed-its-own-flaws.html"}}</script>
+<style>
+  :root{
+    --bg:#FAFBFF;--ink:#1F2430;--muted:#7A8294;--gold:#F5D486;--card:#FFFFFF;--line:#ECEFF6;
+    --aurora:linear-gradient(100deg,#7FE7C4 0%,#8DB4FF 42%,#C9A7FF 72%,#FFB4D2 100%);
+    --shadow:0 10px 30px rgba(120,140,200,.10);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif;
+    background:var(--bg);color:var(--ink);line-height:1.85;-webkit-font-smoothing:antialiased;
+  }
+  body::before{
+    content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+    background:radial-gradient(480px 480px at 88% -6%,rgba(201,167,255,.16),transparent 60%),
+               radial-gradient(420px 420px at 6% 8%,rgba(127,231,196,.14),transparent 60%);
+  }
+  .wrap{max-width:760px;margin:0 auto;padding:0 22px;}
+  header.site{padding:40px 0 18px;text-align:center;}
+  .topbtns{display:flex;gap:12px;justify-content:center;margin-bottom:22px;}
+  .btn{display:inline-flex;align-items:center;font-size:14px;font-weight:600;text-decoration:none;padding:10px 20px;border-radius:999px;transition:.2s;}
+  .btn.home{color:var(--ink);background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);}
+  .btn.home:hover{transform:translateY(-2px);color:#5b7cff;}
+  .btn.dl{color:#fff;background:var(--aurora);box-shadow:0 8px 22px rgba(141,180,255,.35);}
+  .btn.dl:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(141,180,255,.5);}
+  .breadcrumb{font-size:13px;color:var(--muted);margin:0 0 10px;text-align:center;}
+  .breadcrumb a{color:#5b7cff;text-decoration:none;}
+  .breadcrumb .sep{margin:0 8px;color:#c4ccda;}
+  .breadcrumb .cur{color:var(--ink);}
+  .brand{font-size:14px;color:var(--muted);letter-spacing:.5px;}
+  .brand a{color:#5b7cff;text-decoration:none;}
+  h1.title{font-size:34px;font-weight:800;margin:14px 0 6px;line-height:1.35;}
+  .meta{font-size:13.5px;color:var(--muted);margin-bottom:26px;}
+  .cover{
+    height:220px;border-radius:18px;margin:8px 0 30px;position:relative;overflow:hidden;
+    background:linear-gradient(135deg,#EAF6FF 0%,#F3ECFF 50%,#FFEFF6 100%);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .cover .bokeh{position:absolute;border-radius:50%;filter:blur(2px);opacity:.6;}
+  .cover .b1{width:64px;height:64px;left:60px;top:40px;background:#FFE6A8;box-shadow:0 0 30px #FFE6A8;}
+  .cover .b2{width:40px;height:40px;right:90px;top:34px;background:#BFE9FF;box-shadow:0 0 28px #BFE9FF;}
+  .cover .b3{width:30px;height:30px;right:150px;bottom:44px;background:#E7C9FF;box-shadow:0 0 26px #E7C9FF;}
+  .cover .b4{width:20px;height:20px;left:130px;bottom:40px;background:#C8FFE6;box-shadow:0 0 22px #C8FFE6;}
+  article{font-size:16.5px;color:#333a47;}
+  article p{margin:16px 0;}
+  article h2{
+    font-size:21px;margin:34px 0 6px;padding-left:13px;position:relative;
+  }
+  article h2::before{
+    content:"";position:absolute;left:0;top:6px;bottom:6px;width:5px;border-radius:4px;background:var(--aurora);
+  }
+  .lead{font-size:17px;color:#3a4250;}
+  .tags{display:flex;flex-wrap:wrap;gap:8px;margin:30px 0 10px;}
+  .pill{font-size:12.5px;padding:5px 12px;border-radius:999px;background:linear-gradient(180deg,#FFF8E8,#FFF);color:#9a7a2e;border:1px solid #F3E2B6;}
+  .pill.alt{background:linear-gradient(180deg,#EFF6FF,#FFF);color:#4f6db0;border-color:#D6E4FF;}
+  .related{margin:34px 0 8px;padding:20px;border-radius:16px;border:1px solid var(--line);background:linear-gradient(180deg,#fff,#F7F9FF);box-shadow:var(--shadow);}
+  .related .rel-title{font-size:15px;font-weight:700;margin-bottom:10px;}
+  .related ul{list-style:none;padding:0;}
+  .related li{margin:8px 0;}
+  .related a{color:#5b7cff;text-decoration:none;}
+  .related a:hover{text-decoration:underline;}
+  .related .rel-empty{color:var(--muted);font-size:14px;}
+  .cta{
+    margin:38px 0 10px;padding:24px;border-radius:18px;border:1px solid var(--line);
+    background:linear-gradient(180deg,#FFFFFF,#F7F9FF);box-shadow:var(--shadow);text-align:center;
+  }
+  .cta .quote{font-size:18px;font-weight:700;background:var(--aurora);-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .cta .hint{font-size:14px;color:var(--muted);margin-top:8px;}
+  footer.site{text-align:center;color:var(--muted);font-size:13px;padding:30px 0 56px;}
+  footer.site a{color:#5b7cff;text-decoration:none;}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="site">
+      <div class="topbtns">
+        <a class="btn home" href="https://focusbottle.readbuddyapp.com/" target="_blank" rel="noopener">Home</a>
+        <a class="btn dl" href="https://play.google.com/store/apps/details?id=com.focusbottle.focus_bottle" target="_blank" rel="noopener">Download App</a>
+      </div>
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="https://focusbottle.readbuddyapp.com/blog/">FocusBottle Journal</a><span class="sep">/</span><a href="https://focusbottle.readbuddyapp.com/blog/?cat=Field notes">Field notes</a><span class="sep">/</span><span class="cur">The Document That Listed Its Own Flaws</span></nav>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "FocusBottle Journal", "item": "https://focusbottle.readbuddyapp.com/blog/"}, {"@type": "ListItem", "position": 2, "name": "Field notes", "item": "https://focusbottle.readbuddyapp.com/blog/?cat=Field notes"}, {"@type": "ListItem", "position": 3, "name": "The Document That Listed Its Own Flaws"}]}</script>
+      <h1 class="title">The Document That Listed Its Own Flaws</h1>
+      <div class="meta">2026-10-14 · 4 min read</div>
+    </header>
+
+    <div class="cover">
+      <span class="bokeh b1"></span><span class="bokeh b2"></span>
+      <span class="bokeh b3"></span><span class="bokeh b4"></span>
+    </div>
+
+    <article>
+      <p class="lead">A limitation you have not written down is still a limitation. It just picks a worse moment to be found.</p>
+<h2>The chapter I almost didn&#x27;t write</h2><p>I spent a week reading my own source code and writing down what it actually does. Not what I meant it to do. What it does.</p><p>The last chapter is titled <em>Not implemented, or traces only</em>. Nine rows. An iOS build whose configuration files are still sitting there, never once compiled. A function written end to end that no line of code ever calls. A Redis database wired into the deployment that nothing in the application touches. An email-and-password login whose server endpoints are complete and whose button does not exist.</p><p>I keep FocusBottle open while I work — pick 25, 50 or 90 minutes, no account, no settings, light particles in a bottle that dim as your attention drifts. It is the least talkative app I own, which is exactly why I trust it to tell me the truth about a workday. A quiet app has to be an accurate one, because there is nothing else to go on.</p>
+<h2>Putting a line number next to it changed everything</h2><p>Once <em>implemented</em> and <em>nearly implemented</em> sit in the same table with a file and a line number beside each, they stop being the same thing. A finished function nobody calls is not a feature that is almost done. It is furniture. You cannot ship it, and you cannot count it, and now you can see that clearly because you had to write down where it lives.</p><p>Then came the limitations. Sixteen of them, and I did not enjoy any of them. One reads, in effect: the privacy page says the app does not keep stories, illustrations or audio on a server, and the server keeps all three.</p>
+<h2>The row I retyped four times</h2><p>That row is the one I rewrote four times before I could leave it in. It would have been easy to drop. It is an internal document. Nobody was going to audit it, and the sentence that was already on the website was friendlier.</p><p>But a limitation you have not written down is still a limitation. Leaving it out does not make it smaller. It only moves the moment of discovery to a customer, or a lawyer, at a time you did not choose.</p><p>What made the honest row possible was a rule I set on page one: record only what is actually implemented, and give everything else its own chapter. That rule is the whole trick. It means <em>we planned it</em> has nowhere to hide, and <em>it is basically done</em> is not a category. There is a table for what works and a table for what does not. Nothing in between.</p>
+<h2>Why the bottle can be quiet</h2><p>FocusBottle can be this quiet because it does not claim anything it does not do. It does not sync, it does not ask for an account, and it does not need a server to know that you sat still for 25 minutes. The particles dim while it is happening, and then the session is over.</p><p>A product that only claims what it does never has to argue with you. Neither does a document. I would rather ship the smaller, accurate version of both than defend the larger one.</p>
+    </article>
+
+    <div class="tags">
+<span class="pill">Field notes</span><span class="pill alt">honesty</span><span class="pill alt">indie dev</span><span class="pill alt">product</span><span class="pill alt">focus</span>
+    </div>
+
+    <div class="cta">
+      <div class="quote">"Only record what is actually implemented. Everything else gets its own chapter."</div>
+      <div class="hint">Pick 25 minutes and let the light tell you before you decide you were focused.</div>
+    </div>
+
+    <div class="related"><p class="rel-title">Related · Field notes</p><ul><li><a href="the-quota-counted-somewhere-i-never-looked.html">The Quota Was Counted Somewhere I Never Looked</a></li></ul></div>
+
+    <footer class="site"><a href="/blog/">← Back to blog home</a> · FocusBottle Journal</footer>
+  </div>
+</body>
+</html>
