@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>The Purchase That Went Nowhere · FocusBottle Journal</title>
+<link rel="icon" href="../assets/ICON5.png" type="image/png">
+<link rel="apple-touch-icon" href="../assets/ICON5.png">
+<meta name="description" content="The payment screen said thank you. The credits screen said zero. Between those two screens there was a pipe I had never drawn.">
+<link rel="canonical" href="https://focusbottle.readbuddyapp.com/blog/posts/the-purchase-that-went-nowhere.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "The Purchase That Went Nowhere", "datePublished": "2026-10-26", "dateModified": "2026-10-26", "author": {"@type": "Person", "name": "FocusBottle Team"}, "publisher": {"@type": "Organization", "name": "FocusBottle", "logo": {"@type": "ImageObject", "url": "https://focusbottle.readbuddyapp.com/blog/assets/ICON5.png"}}, "description": "The payment screen said thank you. The credits screen said zero. Between those two screens there was a pipe I had never drawn.", "keywords": "payments, google play, indie dev, focus, shipping", "articleSection": "Field notes", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://focusbottle.readbuddyapp.com/blog/posts/the-purchase-that-went-nowhere.html"}}</script>
+<style>
+  :root{
+    --bg:#FAFBFF;--ink:#1F2430;--muted:#7A8294;--gold:#F5D486;--card:#FFFFFF;--line:#ECEFF6;
+    --aurora:linear-gradient(100deg,#7FE7C4 0%,#8DB4FF 42%,#C9A7FF 72%,#FFB4D2 100%);
+    --shadow:0 10px 30px rgba(120,140,200,.10);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif;
+    background:var(--bg);color:var(--ink);line-height:1.85;-webkit-font-smoothing:antialiased;
+  }
+  body::before{
+    content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+    background:radial-gradient(480px 480px at 88% -6%,rgba(201,167,255,.16),transparent 60%),
+               radial-gradient(420px 420px at 6% 8%,rgba(127,231,196,.14),transparent 60%);
+  }
+  .wrap{max-width:760px;margin:0 auto;padding:0 22px;}
+  header.site{padding:40px 0 18px;text-align:center;}
+  .topbtns{display:flex;gap:12px;justify-content:center;margin-bottom:22px;}
+  .btn{display:inline-flex;align-items:center;font-size:14px;font-weight:600;text-decoration:none;padding:10px 20px;border-radius:999px;transition:.2s;}
+  .btn.home{color:var(--ink);background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);}
+  .btn.home:hover{transform:translateY(-2px);color:#5b7cff;}
+  .btn.dl{color:#fff;background:var(--aurora);box-shadow:0 8px 22px rgba(141,180,255,.35);}
+  .btn.dl:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(141,180,255,.5);}
+  .breadcrumb{font-size:13px;color:var(--muted);margin:0 0 10px;text-align:center;}
+  .breadcrumb a{color:#5b7cff;text-decoration:none;}
+  .breadcrumb .sep{margin:0 8px;color:#c4ccda;}
+  .breadcrumb .cur{color:var(--ink);}
+  .brand{font-size:14px;color:var(--muted);letter-spacing:.5px;}
+  .brand a{color:#5b7cff;text-decoration:none;}
+  h1.title{font-size:34px;font-weight:800;margin:14px 0 6px;line-height:1.35;}
+  .meta{font-size:13.5px;color:var(--muted);margin-bottom:26px;}
+  .cover{
+    height:220px;border-radius:18px;margin:8px 0 30px;position:relative;overflow:hidden;
+    background:linear-gradient(135deg,#EAF6FF 0%,#F3ECFF 50%,#FFEFF6 100%);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .cover .bokeh{position:absolute;border-radius:50%;filter:blur(2px);opacity:.6;}
+  .cover .b1{width:64px;height:64px;left:60px;top:40px;background:#FFE6A8;box-shadow:0 0 30px #FFE6A8;}
+  .cover .b2{width:40px;height:40px;right:90px;top:34px;background:#BFE9FF;box-shadow:0 0 28px #BFE9FF;}
+  .cover .b3{width:30px;height:30px;right:150px;bottom:44px;background:#E7C9FF;box-shadow:0 0 26px #E7C9FF;}
+  .cover .b4{width:20px;height:20px;left:130px;bottom:40px;background:#C8FFE6;box-shadow:0 0 22px #C8FFE6;}
+  article{font-size:16.5px;color:#333a47;}
+  article p{margin:16px 0;}
+  article h2{
+    font-size:21px;margin:34px 0 6px;padding-left:13px;position:relative;
+  }
+  article h2::before{
+    content:"";position:absolute;left:0;top:6px;bottom:6px;width:5px;border-radius:4px;background:var(--aurora);
+  }
+  .lead{font-size:17px;color:#3a4250;}
+  .tags{display:flex;flex-wrap:wrap;gap:8px;margin:30px 0 10px;}
+  .pill{font-size:12.5px;padding:5px 12px;border-radius:999px;background:linear-gradient(180deg,#FFF8E8,#FFF);color:#9a7a2e;border:1px solid #F3E2B6;}
+  .pill.alt{background:linear-gradient(180deg,#EFF6FF,#FFF);color:#4f6db0;border-color:#D6E4FF;}
+  .related{margin:34px 0 8px;padding:20px;border-radius:16px;border:1px solid var(--line);background:linear-gradient(180deg,#fff,#F7F9FF);box-shadow:var(--shadow);}
+  .related .rel-title{font-size:15px;font-weight:700;margin-bottom:10px;}
+  .related ul{list-style:none;padding:0;}
+  .related li{margin:8px 0;}
+  .related a{color:#5b7cff;text-decoration:none;}
+  .related a:hover{text-decoration:underline;}
+  .related .rel-empty{color:var(--muted);font-size:14px;}
+  .cta{
+    margin:38px 0 10px;padding:24px;border-radius:18px;border:1px solid var(--line);
+    background:linear-gradient(180deg,#FFFFFF,#F7F9FF);box-shadow:var(--shadow);text-align:center;
+  }
+  .cta .quote{font-size:18px;font-weight:700;background:var(--aurora);-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .cta .hint{font-size:14px;color:var(--muted);margin-top:8px;}
+  footer.site{text-align:center;color:var(--muted);font-size:13px;padding:30px 0 56px;}
+  footer.site a{color:#5b7cff;text-decoration:none;}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="site">
+      <div class="topbtns">
+        <a class="btn home" href="https://focusbottle.readbuddyapp.com/" target="_blank" rel="noopener">Home</a>
+        <a class="btn dl" href="https://play.google.com/store/apps/details?id=com.focusbottle.focus_bottle" target="_blank" rel="noopener">Download App</a>
+      </div>
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="https://focusbottle.readbuddyapp.com/blog/">FocusBottle Journal</a><span class="sep">/</span><a href="https://focusbottle.readbuddyapp.com/blog/?cat=Field notes">Field notes</a><span class="sep">/</span><span class="cur">The Purchase That Went Nowhere</span></nav>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "FocusBottle Journal", "item": "https://focusbottle.readbuddyapp.com/blog/"}, {"@type": "ListItem", "position": 2, "name": "Field notes", "item": "https://focusbottle.readbuddyapp.com/blog/?cat=Field notes"}, {"@type": "ListItem", "position": 3, "name": "The Purchase That Went Nowhere"}]}</script>
+      <h1 class="title">The Purchase That Went Nowhere</h1>
+      <div class="meta">2026-10-26 · 4 min read</div>
+    </header>
+
+    <div class="cover">
+      <span class="bokeh b1"></span><span class="bokeh b2"></span>
+      <span class="bokeh b3"></span><span class="bokeh b4"></span>
+    </div>
+
+    <article>
+      <p class="lead">The payment screen said thank you. The credits screen said zero. Between those two screens there was a pipe I had never drawn.</p>
+<h2>A tap with no echo</h2><p>Someone paid. The Google screen thanked them, the receipt exists, the money is real. On my side nothing moved — credits still zero, the account still on the free tier, no error anywhere.</p><p>That shape of bug is the worst kind, because every single piece you can see is working. There is no stack trace for a message that was never sent.</p>
+<h2>The pipe I never drew</h2><p>The flow I had in my head was two boxes: <em>user pays</em> and <em>user gets credits</em>. In reality there are four, and the middle two are invisible. Google does not tell your app directly that a purchase happened. It publishes a message, and a relay service picks it up and forwards it to the billing platform, which finally calls your server.</p><p>The payment can succeed on step one and die on step two, and step one is the only one your user sees. That is why the tap had no echo — the purchase was fine, the announcement was missing.</p>
+<h2>Enabled is not permitted</h2><p>So I went and switched the relay on, which felt like the fix. It wasn&#x27;t. The next attempt failed with a permissions message, and that was the actually useful part of the day.</p><p>Switching a service on is not the same as letting your identity use it. The relay was running the whole time; the credential I handed over had no standing to touch it. Two separate switches, on two separate screens, and I had only found the first one. Nobody had denied the request out loud — it was simply never allowed to be made.</p>
+<h2>What the bottle does differently</h2><p>FocusBottle is a jar of light particles that change with your attention, and it only works because the loop is short: you stay, the light brightens; you reach for your phone, it dims. There is no gap between the action and the feedback, so there is nothing to interpret.</p><p>A payment pipeline is the opposite. The action and the feedback are separated by three hops and several minutes, which is exactly where a silent failure can live for a week without anyone noticing.</p><p>I fixed the permission, tested with a real purchase, and watched the credits land. The lesson I kept wasn&#x27;t about billing. It was that any time I have to <em>guess</em> whether something worked, I have built a system that will eventually lie to me — and the honest version is always the one that tells you, at the moment it happens, that the light is still off.</p>
+    </article>
+
+    <div class="tags">
+<span class="pill">Field notes</span><span class="pill alt">google play</span><span class="pill alt">indie dev</span><span class="pill alt">focus</span><span class="pill alt">shipping</span>
+    </div>
+
+    <div class="cta">
+      <div class="quote">"Turning something on is not the same as letting it through."</div>
+      <div class="hint">Twenty-five minutes. If the signal never arrives, the bottle stays dark — and that&#x27;s information too.</div>
+    </div>
+
+    <div class="related"><p class="rel-title">Related · Field notes</p><ul><li><a href="the-quota-counted-somewhere-i-never-looked.html">The Quota Was Counted Somewhere I Never Looked</a></li><li><a href="the-document-that-listed-its-own-flaws.html">The Document That Listed Its Own Flaws</a></li><li><a href="twenty-nine-drafts-nobody-could-see.html">Twenty-Nine Drafts Nobody Could See</a></li><li><a href="the-money-that-arrives-in-two-to-seven-days.html">The Money That Arrives in Two to Seven Days</a></li><li><a href="nine-rooms-and-one-of-me.html">Nine Rooms and Only One of Me</a></li></ul></div>
+
+    <footer class="site"><a href="/blog/">← Back to blog home</a> · FocusBottle Journal</footer>
+  </div>
+</body>
+</html>
