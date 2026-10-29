@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>The Forty Seconds I Made People Stare at Nothing · FocusBottle Journal</title>
+<title>The Forty Seconds FocusBottle Would Never Ask You For · FocusBottle Journal</title>
 <link rel="icon" href="../assets/ICON5.png" type="image/png">
 <link rel="apple-touch-icon" href="../assets/ICON5.png">
 <meta name="description" content="The screen was blank for forty seconds and then the whole chapter arrived at once, as if it had been waiting behind the wall the entire time.">
@@ -89,7 +89,7 @@
       </div>
       <nav class="breadcrumb" aria-label="Breadcrumb"><a href="https://focusbottle.readbuddyapp.com/blog/">FocusBottle Journal</a><span class="sep">/</span><a href="https://focusbottle.readbuddyapp.com/blog/?cat=Field notes">Field notes</a><span class="sep">/</span><span class="cur">The Forty Seconds I Made People Stare at Nothing</span></nav>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "FocusBottle Journal", "item": "https://focusbottle.readbuddyapp.com/blog/"}, {"@type": "ListItem", "position": 2, "name": "Field notes", "item": "https://focusbottle.readbuddyapp.com/blog/?cat=Field notes"}, {"@type": "ListItem", "position": 3, "name": "The Forty Seconds I Made People Stare at Nothing"}]}</script>
-      <h1 class="title">The Forty Seconds I Made People Stare at Nothing</h1>
+      <h1 class="title">The Forty Seconds FocusBottle Would Never Ask You For</h1>
       <div class="meta">2026-10-29 · 4 min read</div>
     </header>
 
@@ -100,8 +100,8 @@
 
     <article>
       <p class="lead">The screen was blank for forty seconds and then the whole chapter arrived at once, as if it had been waiting behind the wall the entire time.</p>
-<h2>The first test of my own app</h2><p>Last week I finally typed three keywords into the novel generator I have been building and pressed the button. Nothing happened. The screen stayed blank for about forty seconds, and then a whole chapter appeared at once, fully formed, as if it had been sitting behind the wall the entire time.</p><p>I had built the feature exactly as specified. What I had not built was any reason to believe it was working.</p>
-<h2>The bottle answers immediately</h2><p>Here is the thing that bothered me. FocusBottle is a jar of light on my phone that changes with my attention, and it is honest in a way my app was not. Nineteen minutes into a session I reached for the phone out of habit, glanced up, and saw the particles go dim. I put it back down.</p><p>Nothing had to be explained to me — the light was already the answer. My novel app did the opposite. For forty seconds it asked the user to take it on faith, and faith is expensive when someone has just installed something they have never heard of.</p>
+<h2>The first test of my own app</h2><p>Last week I typed three keywords into the novel generator I have been building and pressed the button. Nothing happened. The screen stayed blank for about forty seconds, and then a whole chapter appeared at once, as if it had been sitting behind the wall the entire time. <em>FocusBottle</em>, the timer I shipped a few months earlier, has never once made anyone sit and wonder whether it was doing anything — and that contrast bothered me more than the bug did.</p><p>I had built the feature exactly as specified. What I had not built was any reason to believe it was working.</p>
+<h2>The light was already the answer</h2><p>Nineteen minutes into a session I reached for my phone out of habit, glanced up, and watched the particles go dim. I put it back down without thinking. Nothing had to be explained to me.</p><p>My novel app did the opposite. For forty seconds it asked the user to take it on faith, and faith is expensive when someone has just installed something they have never heard of.</p>
 <h2>The fix was not a spinner</h2><p>I could have added a loading spinner, which is what most people do. Instead I switched the backend to stream the text out chunk by chunk as the model produced it, so the first sentence lands in under a second and the rest keeps arriving. The user is never waiting for the app; they are reading it.</p><p>That change was not really a technical one. Waiting forty seconds with a spinner and waiting forty seconds with text both take forty seconds. Only one of them feels like a product.</p><p>There was a side effect I did not expect. Streaming also made the model&#x27;s mistakes visible early — if the opening line went somewhere wrong, I could stop it before it burned through a thousand more words. The old version hid everything until it was too late to do anything but start over.</p>
 <h2>What I keep asking now</h2><p>The question I ask before shipping anything now is not <em>does it work</em>. It is <em>what does the user see in the first three seconds, and does it tell them the truth</em>.</p><p>FocusBottle passes that test because its loop is short enough to be honest: you stay, the light brightens; you leave, it dims. A forty-second silence does not fail the test because it is slow. It fails because during those forty seconds the product is saying nothing, and the user is left to guess.</p><p>It is the same reason the timer has three buttons and no settings. Choosing between twenty-five, fifty and ninety minutes takes two seconds, and then the only thing left to do is start — which is the entire point of the thing.</p>
     </article>
