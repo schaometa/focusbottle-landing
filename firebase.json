@@ -53,6 +53,10 @@
         "source": "/help"
       },
       {
+        "source": "/blog/posts/first-open-focusbottle",
+        "destination": "/blog/posts/first-open-focusbottle.html"
+      },
+      {
         "destination": "/blog/index.html",
         "source": "/blog/**"
       }
