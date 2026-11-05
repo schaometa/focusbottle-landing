@@ -1,0 +1,15 @@
+# FocusBottle
+
+> FocusBottle is a free visual focus timer for Android for Pomodoro sessions and deep work — watch light particles dance as you focus, with white noise, tasks and a focus calendar.
+
+## Pages
+
+- [Home](https://focusbottle.readbuddyapp.com/): What FocusBottle does, features and the Google Play download.
+- [Blog](https://focusbottle.readbuddyapp.com/blog/): The FocusBottle Journal — notes on focus, timers and building the app.
+- [Privacy Policy](https://focusbottle.readbuddyapp.com/privacy): Data handling, retention and user rights.
+- [Help](https://focusbottle.readbuddyapp.com/help): Help and FAQ.
+- [Delete Account](https://focusbottle.readbuddyapp.com/delete-account): How to delete an account and its data.
+
+## App
+
+- [Google Play](https://play.google.com/store/apps/details?id=com.focusbottle.focus_bottle): FocusBottle (com.focusbottle.focus_bottle), free visual focus timer.
