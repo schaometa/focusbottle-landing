@@ -96,12 +96,128 @@
         "destination": "/.well-known/security.txt"
       },
       {
+        "source": "/blog/posts/a-link-is-a-vote",
+        "destination": "/blog/posts/a-link-is-a-vote.html"
+      },
+      {
+        "source": "/blog/posts/authorized-is-not-the-same-as-connected",
+        "destination": "/blog/posts/authorized-is-not-the-same-as-connected.html"
+      },
+      {
+        "source": "/blog/posts/best-focus-timer-apps-2026",
+        "destination": "/blog/posts/best-focus-timer-apps-2026.html"
+      },
+      {
+        "source": "/blog/posts/consistent-terms-unique-data",
+        "destination": "/blog/posts/consistent-terms-unique-data.html"
+      },
+      {
+        "source": "/blog/posts/faq-blocks-and-one-topic",
+        "destination": "/blog/posts/faq-blocks-and-one-topic.html"
+      },
+      {
         "source": "/blog/posts/first-open-focusbottle",
         "destination": "/blog/posts/first-open-focusbottle.html"
       },
       {
-        "destination": "/blog/index.html",
-        "source": "/blog/**"
+        "source": "/blog/posts/focusbottle-and-the-funnel-that-says-no",
+        "destination": "/blog/posts/focusbottle-and-the-funnel-that-says-no.html"
+      },
+      {
+        "source": "/blog/posts/focusbottle-signin-without-an-identity-service",
+        "destination": "/blog/posts/focusbottle-signin-without-an-identity-service.html"
+      },
+      {
+        "source": "/blog/posts/glass-bottle-stage-white-light",
+        "destination": "/blog/posts/glass-bottle-stage-white-light.html"
+      },
+      {
+        "source": "/blog/posts/how-to-write-so-ai-cites-you",
+        "destination": "/blog/posts/how-to-write-so-ai-cites-you.html"
+      },
+      {
+        "source": "/blog/posts/light-particles-see-focus",
+        "destination": "/blog/posts/light-particles-see-focus.html"
+      },
+      {
+        "source": "/blog/posts/nine-rooms-and-one-of-me",
+        "destination": "/blog/posts/nine-rooms-and-one-of-me.html"
+      },
+      {
+        "source": "/blog/posts/one-letter-took-down-the-whole-app",
+        "destination": "/blog/posts/one-letter-took-down-the-whole-app.html"
+      },
+      {
+        "source": "/blog/posts/pomodoro-25-50-90-which",
+        "destination": "/blog/posts/pomodoro-25-50-90-which.html"
+      },
+      {
+        "source": "/blog/posts/setup-once-focus-forever",
+        "destination": "/blog/posts/setup-once-focus-forever.html"
+      },
+      {
+        "source": "/blog/posts/six-fixes-and-the-one-that-mattered",
+        "destination": "/blog/posts/six-fixes-and-the-one-that-mattered.html"
+      },
+      {
+        "source": "/blog/posts/the-bottle-i-couldnt-download",
+        "destination": "/blog/posts/the-bottle-i-couldnt-download.html"
+      },
+      {
+        "source": "/blog/posts/the-bottle-kept-glowing",
+        "destination": "/blog/posts/the-bottle-kept-glowing.html"
+      },
+      {
+        "source": "/blog/posts/the-checks-that-all-passed",
+        "destination": "/blog/posts/the-checks-that-all-passed.html"
+      },
+      {
+        "source": "/blog/posts/the-document-that-listed-its-own-flaws",
+        "destination": "/blog/posts/the-document-that-listed-its-own-flaws.html"
+      },
+      {
+        "source": "/blog/posts/the-forty-seconds-i-made-people-stare-at-nothing",
+        "destination": "/blog/posts/the-forty-seconds-i-made-people-stare-at-nothing.html"
+      },
+      {
+        "source": "/blog/posts/the-guest-who-never-reaches-the-cloud",
+        "destination": "/blog/posts/the-guest-who-never-reaches-the-cloud.html"
+      },
+      {
+        "source": "/blog/posts/the-list-that-doesnt-argue",
+        "destination": "/blog/posts/the-list-that-doesnt-argue.html"
+      },
+      {
+        "source": "/blog/posts/the-money-that-arrives-in-two-to-seven-days",
+        "destination": "/blog/posts/the-money-that-arrives-in-two-to-seven-days.html"
+      },
+      {
+        "source": "/blog/posts/the-purchase-that-went-nowhere",
+        "destination": "/blog/posts/the-purchase-that-went-nowhere.html"
+      },
+      {
+        "source": "/blog/posts/the-quota-counted-somewhere-i-never-looked",
+        "destination": "/blog/posts/the-quota-counted-somewhere-i-never-looked.html"
+      },
+      {
+        "source": "/blog/posts/twenty-nine-drafts-nobody-could-see",
+        "destination": "/blog/posts/twenty-nine-drafts-nobody-could-see.html"
+      },
+      {
+        "source": "/blog/posts/two-fingerprints-and-one-decoy",
+        "destination": "/blog/posts/two-fingerprints-and-one-decoy.html"
+      },
+      {
+        "source": "/blog/posts/v12-update-calendar-achievements",
+        "destination": "/blog/posts/v12-update-calendar-achievements.html"
+      },
+      {
+        "source": "/blog/posts/white-noise-focus-science",
+        "destination": "/blog/posts/white-noise-focus-science.html"
+      },
+      {
+        "source": "/blog/posts/why-we-built-focusbottle",
+        "destination": "/blog/posts/why-we-built-focusbottle.html"
       }
     ]
   }
